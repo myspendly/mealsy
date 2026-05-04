@@ -392,7 +392,10 @@
 <div class="page active" id="page-meals">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
     <h2 class="section-title" style="margin:0">My Meals</h2>
-    <button class="btn btn-primary btn-sm" onclick="openMealModal()">＋ Add Meal</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-sage btn-sm" onclick="openImportModal()">✨ Import Recipe</button>
+      <button class="btn btn-primary btn-sm" onclick="openMealModal()">＋ Add Meal</button>
+    </div>
   </div>
   <p class="section-sub">Your collection of favourite recipes.</p>
   <div class="search-wrap">
@@ -564,6 +567,76 @@
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeSaveListModal()">Cancel</button>
       <button class="btn btn-primary" onclick="confirmSaveList()">Save List ⭐</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI Import Modal -->
+<div class="modal-overlay" id="modal-import">
+  <div class="modal">
+    <h3 class="modal-title">✨ Import Recipe</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:14px;">Paste a photo/screenshot or paste recipe text — AI will read it and fill in all the details for you.</p>
+
+    <!-- Image upload area -->
+    <div id="import-drop-area" style="border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;cursor:pointer;margin-bottom:12px;transition:border-color 0.2s;background:var(--cream);" onclick="document.getElementById('import-img-input').click()" ondragover="event.preventDefault();this.style.borderColor='var(--brown-light)'" ondragleave="this.style.borderColor='var(--border)'" ondrop="handleImgDrop(event)">
+      <div style="font-size:32px;margin-bottom:6px;">📷</div>
+      <div style="font-size:13px;font-weight:700;color:var(--text-mid);">Drop a photo or screenshot here</div>
+      <div style="font-size:12px;color:var(--text-light);margin-top:3px;">or click to browse</div>
+      <input type="file" id="import-img-input" accept="image/*" style="display:none" onchange="handleImgSelect(event)">
+    </div>
+    <div id="import-img-preview" style="display:none;margin-bottom:12px;text-align:center;">
+      <img id="import-preview-img" style="max-height:160px;border-radius:10px;border:1.5px solid var(--border);">
+      <div style="margin-top:6px;"><button class="btn btn-sm btn-danger" onclick="clearImportImg()">✕ Remove image</button></div>
+    </div>
+
+    <div style="text-align:center;font-size:12px;color:var(--text-light);margin-bottom:10px;">— or paste recipe text below —</div>
+
+    <div class="form-group">
+      <textarea id="import-text" placeholder="Paste the recipe here… ingredients, method, anything you have." style="min-height:100px;"></textarea>
+    </div>
+
+    <div id="import-error" style="display:none;color:var(--rust);font-size:13px;margin-bottom:10px;"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeImportModal()">Cancel</button>
+      <button class="btn btn-sage" id="import-btn" onclick="runImport()">✨ Read Recipe</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI Review Modal -->
+<div class="modal-overlay" id="modal-review">
+  <div class="modal">
+    <h3 class="modal-title">Review Imported Meal</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:14px;">Check everything looks right, make any changes, then hit Add Meal.</p>
+    <div class="form-group">
+      <label>Meal Name *</label>
+      <input type="text" id="rv-name" placeholder="e.g. Spaghetti Bolognese">
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Category</label>
+        <select id="rv-cat">
+          <option>Dinner</option><option>Lunch</option><option>Breakfast</option><option>Snack</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Serves</label>
+        <input type="number" id="rv-serves" min="1" max="20" value="4">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes / Method</label>
+      <textarea id="rv-notes" style="min-height:80px;"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Ingredients</label>
+      <div id="rv-ingredient-rows"></div>
+      <button class="btn btn-secondary btn-sm" onclick="addReviewIngredientRow()">＋ Add Ingredient</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeReviewModal()">← Back</button>
+      <button class="btn btn-primary" onclick="confirmImportedMeal()">✅ Add Meal</button>
     </div>
   </div>
 </div>
@@ -1065,6 +1138,161 @@ function deleteSavedList(id) {
   if (!confirm('Delete this saved list?')) return;
   state.savedLists = state.savedLists.filter(s=>s.id!==id);
   save(); renderSaved(); toast('List deleted');
+}
+
+// ═══════════ AI IMPORT ═══════════
+let importImageBase64 = null;
+
+function openImportModal() {
+  importImageBase64 = null;
+  document.getElementById('import-text').value = '';
+  document.getElementById('import-img-preview').style.display = 'none';
+  document.getElementById('import-drop-area').style.display = 'block';
+  document.getElementById('import-error').style.display = 'none';
+  document.getElementById('import-btn').textContent = '✨ Read Recipe';
+  document.getElementById('import-btn').disabled = false;
+  document.getElementById('modal-import').classList.add('open');
+}
+function closeImportModal() { document.getElementById('modal-import').classList.remove('open'); }
+function closeReviewModal() {
+  document.getElementById('modal-review').classList.remove('open');
+  document.getElementById('modal-import').classList.add('open');
+}
+
+function handleImgSelect(e) {
+  const file = e.target.files[0];
+  if (file) loadImportImage(file);
+}
+function handleImgDrop(e) {
+  e.preventDefault();
+  document.getElementById('import-drop-area').style.borderColor = 'var(--border)';
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) loadImportImage(file);
+}
+function loadImportImage(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    importImageBase64 = e.target.result.split(',')[1];
+    document.getElementById('import-preview-img').src = e.target.result;
+    document.getElementById('import-img-preview').style.display = 'block';
+    document.getElementById('import-drop-area').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+function clearImportImg() {
+  importImageBase64 = null;
+  document.getElementById('import-img-preview').style.display = 'none';
+  document.getElementById('import-drop-area').style.display = 'block';
+  document.getElementById('import-img-input').value = '';
+}
+
+async function runImport() {
+  const text = document.getElementById('import-text').value.trim();
+  const errEl = document.getElementById('import-error');
+  errEl.style.display = 'none';
+
+  if (!importImageBase64 && !text) {
+    errEl.textContent = 'Please add a photo or paste some recipe text first.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById('import-btn');
+  btn.textContent = '⏳ Reading recipe…';
+  btn.disabled = true;
+
+  try {
+    const content = [];
+    if (importImageBase64) {
+      content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: importImageBase64 } });
+    }
+    content.push({ type: 'text', text: `Extract this recipe and return ONLY a JSON object with no markdown, no backticks, just raw JSON. Structure:
+{
+  "name": "Meal name",
+  "cat": "Dinner|Lunch|Breakfast|Snack",
+  "serves": 4,
+  "notes": "Brief cooking notes or method summary",
+  "ingredients": [
+    {"name": "ingredient name", "qty": "amount and unit", "price": 0}
+  ]
+}
+${text ? 'Recipe text: ' + text : 'Extract from the image above.'}` });
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content }]
+      })
+    });
+
+    const data = await response.json();
+    const raw = data.content.map(b => b.text || '').join('').trim();
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const meal = JSON.parse(clean);
+
+    // Populate review modal
+    document.getElementById('rv-name').value = meal.name || '';
+    document.getElementById('rv-cat').value = ['Dinner','Lunch','Breakfast','Snack'].includes(meal.cat) ? meal.cat : 'Dinner';
+    document.getElementById('rv-serves').value = meal.serves || 4;
+    document.getElementById('rv-notes').value = meal.notes || '';
+
+    const rows = document.getElementById('rv-ingredient-rows');
+    rows.innerHTML = '';
+    (meal.ingredients || []).forEach(ing => addReviewIngredientRow(ing));
+    if (!meal.ingredients || !meal.ingredients.length) { addReviewIngredientRow(); addReviewIngredientRow(); }
+
+    closeImportModal();
+    document.getElementById('modal-review').classList.add('open');
+
+  } catch(e) {
+    errEl.textContent = 'Something went wrong reading the recipe. Please try again or add it manually.';
+    errEl.style.display = 'block';
+    btn.textContent = '✨ Read Recipe';
+    btn.disabled = false;
+  }
+}
+
+let reviewIngRows = 0;
+function addReviewIngredientRow(ing) {
+  const id = reviewIngRows++;
+  const row = document.createElement('div');
+  row.className = 'ingredient-row';
+  row.innerHTML = `
+    <input type="text" class="rv-ing-name" placeholder="Ingredient" value="${ing ? ing.name : ''}">
+    <input type="text" class="rv-ing-qty qty" placeholder="Qty" value="${ing ? ing.qty : ''}">
+    <div class="price-input-wrap" style="flex:1;min-width:70px">
+      <span>$</span>
+      <input type="number" class="rv-ing-price price-inp" placeholder="0.00" min="0" step="0.01" value="${ing && ing.price ? ing.price : ''}">
+    </div>
+    <button class="btn-icon" onclick="this.parentElement.remove()">✕</button>
+  `;
+  document.getElementById('rv-ingredient-rows').appendChild(row);
+}
+
+function confirmImportedMeal() {
+  const name = document.getElementById('rv-name').value.trim();
+  if (!name) { alert('Please enter a meal name.'); return; }
+  const ingredients = [];
+  document.querySelectorAll('.rv-ing-name').forEach((el, i) => {
+    const n = el.value.trim();
+    const q = document.querySelectorAll('.rv-ing-qty')[i]?.value.trim() || '';
+    const p = parseFloat(document.querySelectorAll('.rv-ing-price')[i]?.value) || 0;
+    if (n) ingredients.push({ name: n, qty: q, price: p });
+  });
+  state.meals.push({
+    id: uid(), name,
+    cat: document.getElementById('rv-cat').value,
+    serves: parseInt(document.getElementById('rv-serves').value) || 4,
+    notes: document.getElementById('rv-notes').value.trim(),
+    ingredients
+  });
+  save();
+  document.getElementById('modal-review').classList.remove('open');
+  renderMeals();
+  toast('Meal imported and added ✓ 🎉');
 }
 
 // ═══════════ INIT ═══════════
