@@ -212,7 +212,7 @@
   /* ── SHOPPING LIST ── */
   .shop-item {
     display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px;
+    padding: 12px 14px;
     border-bottom: 1px solid var(--border-light);
     transition: background 0.15s;
   }
@@ -220,10 +220,10 @@
   .shop-item.checked { opacity: 0.45; }
   .shop-item.checked .item-name { text-decoration: line-through; }
   .shop-item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--brown); flex-shrink: 0; cursor: pointer; }
-  .item-name { flex: 1; font-size: 14px; }
-  .item-qty { font-size: 13px; color: var(--text-light); white-space: nowrap; }
+  .item-name { flex: 1; font-size: 14px; font-weight: 600; color: var(--text); }
+  .item-qty { font-size: 13px; font-weight: 700; color: var(--brown-mid); background: var(--linen); border-radius: 6px; padding: 3px 8px; white-space: nowrap; min-width: 50px; text-align: center; }
   .item-price { font-size: 13px; color: var(--brown-mid); font-weight: 700; min-width: 55px; text-align: right; }
-  .item-source { font-size: 11px; color: var(--sage); margin-top: 1px; }
+  .item-source { font-size: 11px; color: var(--sage); margin-top: 2px; }
 
   /* ── TOTAL BAR ── */
   .total-bar {
@@ -1160,11 +1160,12 @@ function getAutoIngredients() {
           // Different units — just append
           map[key].qty = map[key].qty + ' + ' + formatQty(amount, unit);
         }
-        map[key].price += ing.price;
+        // Keep unit price as the ingredient's per-unit price (don't add up)
+        if (!map[key].unitPrice && ing.price) map[key].unitPrice = ing.price;
         map[key].days.push(d);
       } else {
         const qty = formatQty(amount, unit);
-        map[key] = { id: uid(), name: ing.name, amount, unit, baseAmount: amount, qty, price: ing.price, days: [d], checked: false };
+        map[key] = { id: uid(), name: ing.name, amount, unit, baseAmount: amount, qty, unitPrice: ing.price, price: ing.price, days: [d], checked: false };
       }
     });
   });
@@ -1210,15 +1211,22 @@ function renderAutoItems() {
     const el = document.createElement('div');
     el.className = 'shop-item' + (item.checked?' checked':'');
     el.innerHTML = `
-      <input type="checkbox" ${item.checked?'checked':''} onchange="toggleAutoItem(${idx})">
-      <div style="flex:1">
+      <input type="checkbox" ${item.checked?'checked':''} onchange="toggleAutoItem(${idx})" style="flex-shrink:0">
+      <div style="flex:1;min-width:0">
         <div class="item-name">${item.name}</div>
         <div class="item-source">From: ${item.days.join(', ')}</div>
       </div>
-      <div class="item-qty">${item.qty}</div>
-      <div class="price-input-wrap" style="width:80px">
-        <span>$</span>
-        <input type="number" value="${item.price||''}" placeholder="0.00" min="0" step="0.01" style="padding:5px 5px 5px 18px;font-size:13px;width:80px" onchange="updateAutoPrice(${idx},this.value)">
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+        <div style="font-size:9px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.5px;text-align:center">Qty</div>
+        <div class="item-qty">${item.qty || '—'}</div>
+        <div style="font-size:9px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.5px;text-align:center;margin-top:2px">Unit Price</div>
+        <div class="price-input-wrap" style="width:78px">
+          <span>$</span>
+          <input type="number" value="${item.unitPrice||item.price||''}" placeholder="0.00" min="0" step="0.01"
+            style="padding:4px 4px 4px 16px;font-size:12px;width:78px;transition:border-color .2s"
+            onchange="updateAutoPrice(${idx},this.value);this.style.borderColor='var(--sage)';setTimeout(()=>this.style.borderColor='',2000)">
+        </div>
+        ${(item.baseAmount && item.baseAmount > 1 && (item.unitPrice||item.price)) ? `<div style="font-size:10px;color:var(--brown-mid);font-weight:700;text-align:center;margin-top:2px">= $${((item.unitPrice||item.price||0)*(item.baseAmount||1)).toFixed(2)}</div>` : ''}
       </div>
     `;
     cont.appendChild(el);
@@ -1230,7 +1238,28 @@ function toggleAutoItem(idx) {
   save(); renderAutoItems(); updateShopTotal(); updateBadge();
 }
 function updateAutoPrice(idx, val) {
-  state.autoItems[idx].price = parseFloat(val)||0;
+  const newUnitPrice = parseFloat(val) || 0;
+  const item = state.autoItems[idx];
+  const oldUnitPrice = item.unitPrice || item.price || 0;
+  item.unitPrice = newUnitPrice;
+  item.price = newUnitPrice; // keep in sync
+
+  // Sync unit price across all meals that use this ingredient
+  if (newUnitPrice !== oldUnitPrice && item.name) {
+    const ingNameLower = item.name.toLowerCase().trim();
+    let updatedMeals = [];
+    state.meals.forEach(meal => {
+      meal.ingredients.forEach(ing => {
+        if (ing.name.toLowerCase().trim() === ingNameLower) {
+          ing.price = newUnitPrice;
+          if (!updatedMeals.includes(meal.name)) updatedMeals.push(meal.name);
+        }
+      });
+    });
+    if (updatedMeals.length) {
+      toast(`Unit price updated across ${updatedMeals.length} meal${updatedMeals.length!==1?'s':''} ✓`);
+    }
+  }
   save(); updateShopTotal();
 }
 
@@ -1266,8 +1295,14 @@ function deleteManualItem(idx) {
   save(); renderManualItems(); updateShopTotal(); updateBadge();
 }
 
+function calcAutoItemTotal(item) {
+  const unitPrice = item.unitPrice || item.price || 0;
+  const amount = item.baseAmount || item.amount || 1;
+  return unitPrice * amount;
+}
+
 function updateShopTotal() {
-  const autoTotal = state.autoItems.reduce((s,i)=>s+(i.price||0),0);
+  const autoTotal = state.autoItems.reduce((s,i)=>s+calcAutoItemTotal(i),0);
   const manTotal = state.manualItems.reduce((s,i)=>s+(parseFloat(i.price)||0),0);
   document.getElementById('shop-total').textContent = '$'+(autoTotal+manTotal).toFixed(2);
   const checked = [...state.autoItems,...state.manualItems].filter(i=>i.checked).length;
