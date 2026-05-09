@@ -267,12 +267,14 @@
   /* ── INGREDIENTS IN MODAL ── */
   .ingredient-list { margin-bottom: 10px; }
   .ingredient-row {
-    display: flex; gap: 8px; align-items: center;
-    margin-bottom: 8px;
+    display: flex; flex-direction: column; gap: 6px;
+    margin-bottom: 12px;
+    background: var(--cream); border-radius: 10px; padding: 10px; border: 1px solid var(--border-light);
   }
-  .ingredient-row input { flex: 2; }
-  .ingredient-row input.qty { flex: 1; }
-  .ingredient-row input.price-inp { flex: 1; }
+  .ingredient-row-name { width: 100%; }
+  .ingredient-row-fields { display: flex; gap: 6px; align-items: center; }
+  .ingredient-row-fields input { flex: 1; min-width: 0; }
+  .ingredient-row-fields select { flex: 1.2; min-width: 0; padding: 8px 4px; font-size: 13px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--warm-white); color: var(--text); font-family: 'Nunito', sans-serif; outline: none; }
 
   /* ── MEAL PICKER MODAL ── */
   .meal-picker-list { max-height: 300px; overflow-y: auto; }
@@ -895,20 +897,24 @@ function addIngredientRow(ing) {
   row.className = 'ingredient-row';
   row.id = 'ing-row-'+id;
   row.innerHTML = `
-    <div class="ac-wrap">
-      <input type="text" class="ing-name" placeholder="Type ingredient…" value="${ing ? ing.name : ''}" autocomplete="off"
-        oninput="showAC(this, 'ing-ac-${id}')"
-        onkeydown="acKeyNav(event, 'ing-ac-${id}')"
-        onblur="setTimeout(()=>hideAC('ing-ac-${id}'),150)">
-      <div class="ac-dropdown" id="ing-ac-${id}" style="display:none"></div>
+    <div class="ingredient-row-name">
+      <div class="ac-wrap">
+        <input type="text" class="ing-name" placeholder="Type ingredient name…" value="${ing ? ing.name : ''}" autocomplete="off"
+          oninput="showAC(this, 'ing-ac-${id}')"
+          onkeydown="acKeyNav(event, 'ing-ac-${id}')"
+          onblur="setTimeout(()=>hideAC('ing-ac-${id}'),150)">
+        <div class="ac-dropdown" id="ing-ac-${id}" style="display:none"></div>
+      </div>
     </div>
-    <input type="number" class="ing-amt" placeholder="Qty" min="0" step="0.01" value="${ing && ing.amount ? ing.amount : ''}" style="flex:1;min-width:55px">
-    <select class="ing-unit" style="flex:1;min-width:65px;padding:8px 4px;font-size:13px">${units.map(u=>`<option value="${u}"${u===selUnit?' selected':''}>${u}</option>`).join('')}</select>
-    <div class="price-input-wrap" style="flex:1;min-width:65px">
-      <span>$</span>
-      <input type="number" class="ing-price price-inp" placeholder="0.00" min="0" step="0.01" value="${ing && ing.price ? ing.price : ''}">
+    <div class="ingredient-row-fields">
+      <input type="number" class="ing-amt" placeholder="Qty" min="0" step="0.01" value="${ing && ing.amount ? ing.amount : ''}">
+      <select class="ing-unit">${units.map(u=>`<option value="${u}"${u===selUnit?' selected':''}>${u}</option>`).join('')}</select>
+      <div class="price-input-wrap" style="flex:1;min-width:70px">
+        <span>$</span>
+        <input type="number" class="ing-price price-inp" placeholder="0.00" min="0" step="0.01" value="${ing && ing.price ? ing.price : ''}">
+      </div>
+      <button class="btn-icon" onclick="this.closest('.ingredient-row').remove()" style="flex-shrink:0">✕</button>
     </div>
-    <button class="btn-icon" onclick="this.parentElement.remove()">✕</button>
   `;
   document.getElementById('ingredient-rows').appendChild(row);
 }
@@ -917,11 +923,16 @@ function saveMeal() {
   const name = document.getElementById('m-name').value.trim();
   if (!name) { alert('Please enter a meal name.'); return; }
   const ingredients = [];
-  document.querySelectorAll('.ingredient-row').forEach(row => {
-    const n = row.querySelector('.ing-name').value.trim();
-    const a = parseFloat(row.querySelector('.ing-amt').value) || 0;
-    const u = row.querySelector('.ing-unit').value;
-    const p = parseFloat(row.querySelector('.ing-price').value) || 0;
+  document.querySelectorAll('#ingredient-rows .ingredient-row').forEach(row => {
+    const nameEl = row.querySelector('.ing-name');
+    const amtEl = row.querySelector('.ing-amt');
+    const unitEl = row.querySelector('.ing-unit');
+    const priceEl = row.querySelector('.ing-price');
+    if (!nameEl) return;
+    const n = nameEl.value.trim();
+    const a = parseFloat(amtEl ? amtEl.value : 0) || 0;
+    const u = unitEl ? unitEl.value : 'whole';
+    const p = parseFloat(priceEl ? priceEl.value : 0) || 0;
     if (n) ingredients.push({ name: n, amount: a, unit: u, qty: a ? a + ' ' + u : u, price: p });
   });
   if (state.editMealId) {
@@ -1444,10 +1455,15 @@ function saveImportedMeal() {
   if (!name) { alert('Please enter a meal name.'); return; }
   const ingredients = [];
   document.querySelectorAll('#imp-ingredient-rows .ingredient-row').forEach(row => {
-    const n = row.querySelector('.imp-ing-name').value.trim();
-    const a = parseFloat(row.querySelector('.imp-ing-amt').value) || 0;
-    const u = row.querySelector('.imp-ing-unit').value;
-    const p = parseFloat(row.querySelector('.imp-ing-price').value) || 0;
+    const nameEl = row.querySelector('.imp-ing-name');
+    const amtEl = row.querySelector('.imp-ing-amt');
+    const unitEl = row.querySelector('.imp-ing-unit');
+    const priceEl = row.querySelector('.imp-ing-price');
+    if (!nameEl) return;
+    const n = nameEl.value.trim();
+    const a = parseFloat(amtEl ? amtEl.value : 0) || 0;
+    const u = unitEl ? unitEl.value : 'whole';
+    const p = parseFloat(priceEl ? priceEl.value : 0) || 0;
     if (n) ingredients.push({ name: n, amount: a, unit: u, qty: a ? a + ' ' + u : u, price: p });
   });
   state.meals.push({
