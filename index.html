@@ -212,7 +212,7 @@
   /* ── SHOPPING LIST ── */
   .shop-item {
     display: flex; align-items: center; gap: 10px;
-    padding: 12px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--border-light);
     transition: background 0.15s;
   }
@@ -220,10 +220,10 @@
   .shop-item.checked { opacity: 0.45; }
   .shop-item.checked .item-name { text-decoration: line-through; }
   .shop-item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--brown); flex-shrink: 0; cursor: pointer; }
-  .item-name { flex: 1; font-size: 14px; font-weight: 600; color: var(--text); }
-  .item-qty { font-size: 13px; font-weight: 700; color: var(--brown-mid); background: var(--linen); border-radius: 6px; padding: 3px 8px; white-space: nowrap; min-width: 50px; text-align: center; }
+  .item-name { flex: 1; font-size: 14px; }
+  .item-qty { font-size: 13px; color: var(--text-light); white-space: nowrap; }
   .item-price { font-size: 13px; color: var(--brown-mid); font-weight: 700; min-width: 55px; text-align: right; }
-  .item-source { font-size: 11px; color: var(--sage); margin-top: 2px; }
+  .item-source { font-size: 11px; color: var(--sage); margin-top: 1px; }
 
   /* ── TOTAL BAR ── */
   .total-bar {
@@ -267,14 +267,12 @@
   /* ── INGREDIENTS IN MODAL ── */
   .ingredient-list { margin-bottom: 10px; }
   .ingredient-row {
-    display: flex; flex-direction: column; gap: 6px;
-    margin-bottom: 12px;
-    background: var(--cream); border-radius: 10px; padding: 10px; border: 1px solid var(--border-light);
+    display: flex; gap: 8px; align-items: center;
+    margin-bottom: 8px;
   }
-  .ingredient-row-name { width: 100%; }
-  .ingredient-row-fields { display: flex; gap: 6px; align-items: center; }
-  .ingredient-row-fields input { flex: 1; min-width: 0; }
-  .ingredient-row-fields select { flex: 1.2; min-width: 0; padding: 8px 4px; font-size: 13px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--warm-white); color: var(--text); font-family: 'Nunito', sans-serif; outline: none; }
+  .ingredient-row input { flex: 2; }
+  .ingredient-row input.qty { flex: 1; }
+  .ingredient-row input.price-inp { flex: 1; }
 
   /* ── MEAL PICKER MODAL ── */
   .meal-picker-list { max-height: 300px; overflow-y: auto; }
@@ -375,16 +373,24 @@
     display: flex; gap: 20px; flex-wrap: wrap;
   }
 
-  .ac-wrap { position: relative; flex: 2; }
-  .ac-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1.5px solid var(--border); border-radius: 9px; box-shadow: 0 4px 16px var(--shadow-md); z-index: 500; max-height: 180px; overflow-y: auto; margin-top: 2px; }
-  .ac-item { padding: 8px 12px; font-size: 13px; cursor: pointer; color: var(--text); border-bottom: 1px solid var(--border-light); transition: background .12s; }
-  .ac-item:last-child { border-bottom: none; }
-  .ac-item:hover, .ac-item.focused { background: var(--linen); }
-  .ac-item.new-item { color: var(--sage); font-weight: 700; }
-  .lib-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border-light); }
-  .lib-item:last-child { border-bottom: none; }
-  .lib-item span { flex: 1; font-size: 13px; color: var(--text); }
-  .lib-edit-input { flex: 1; padding: 5px 9px; border: 1.5px solid var(--border); border-radius: 7px; font-size: 13px; font-family: 'Nunito', sans-serif; outline: none; }
+  /* ── INGREDIENT LIBRARY ── */
+  .lib-section { margin-bottom: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 1px 4px var(--shadow); }
+  .lib-cat-header { display: flex; align-items: center; gap: 8px; padding: 9px 13px; background: var(--linen); cursor: pointer; user-select: none; }
+  .lib-cat-name { font-weight: 700; font-size: 11px; color: var(--brown-mid); text-transform: uppercase; letter-spacing: 0.5px; flex: 1; }
+  .lib-cat-count { font-size: 11px; color: var(--text-light); }
+  .lib-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--warm-white); border-top: 1px solid var(--border-light); }
+  .lib-item:hover { background: #FDFAF7; }
+  .lib-item-info { flex: 1; min-width: 0; }
+  .lib-item-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lib-item-meta { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+  .lib-price-badge { font-size: 11px; font-weight: 700; color: var(--brown-mid); background: var(--linen); border-radius: 6px; padding: 3px 8px; white-space: nowrap; flex-shrink: 0; }
+  .lib-no-price { font-size: 11px; color: var(--taupe-light); font-style: italic; flex-shrink: 0; }
+  .lib-item-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .lib-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--nude); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; color: var(--text-mid); }
+  .lib-btn:hover { background: var(--nude-dark); }
+  .lib-btn.del { color: #7A3A2A; }
+  .lib-btn.del:hover { background: #EDE0D8; }
+  .lib-edit-input { width: 100%; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 7px; font-size: 13px; font-family: 'Nunito', sans-serif; outline: none; margin-bottom: 5px; background: var(--warm-white); color: var(--text); }
 </style>
 </head>
 <body>
@@ -525,7 +531,7 @@
     <button class="btn btn-danger" style="width:100%" onclick="clearAllData()">Clear All Data</button>
   </div>
 
-    <div class="card">
+  <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
       <div style="font-weight:700;font-size:15px;color:var(--brown-dark)">Categories</div>
       <button class="btn btn-secondary btn-sm" onclick="toggleCatManager()" id="cat-manager-toggle">Manage</button>
@@ -541,16 +547,41 @@
   </div>
 
   <div class="card">
-    <div style="font-weight:700;font-size:15px;color:var(--brown-dark);margin-bottom:5px;">🥕 Ingredient Library</div>
-    <p style="font-size:12px;color:var(--text-light);margin-bottom:12px;">All ingredients used across your meals. Edit or delete any item.</p>
-    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
-      <input type="text" id="lib-new-input" placeholder="Ingredient name…" style="flex:2;min-width:120px">
-      <select id="lib-new-cat" style="flex:1;min-width:130px;padding:8px 6px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-family:'Nunito',sans-serif;background:#fff;color:var(--text);outline:none"></select>
-      <button class="btn btn-primary btn-sm" onclick="addLibItemManual()">+ Add</button>
+    <div style="font-weight:700;font-size:15px;color:var(--brown-dark);margin-bottom:5px">🥕 Ingredient Library</div>
+    <p style="font-size:12px;color:var(--text-light);margin-bottom:12px">All ingredients used across your meals. Add pricing, edit or delete.</p>
+    <div style="background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;color:var(--text-mid);margin-bottom:10px">Add New Ingredient</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Name</label>
+          <input type="text" id="lib-new-input" placeholder="e.g. Chicken Breast">
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1">
+            <label>Category</label>
+            <select id="lib-new-cat" style="width:100%;padding:8px 6px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-family:'Nunito',sans-serif;background:#fff;color:var(--text);outline:none"></select>
+          </div>
+          <div style="flex:1">
+            <label>Unit</label>
+            <select id="lib-new-unit" style="width:100%;padding:8px 6px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-family:'Nunito',sans-serif;background:#fff;color:var(--text);outline:none">
+              <option value="whole">whole</option><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="L">L</option><option value="tsp">tsp</option><option value="tbsp">tbsp</option><option value="cup">cup</option><option value="bunch">bunch</option><option value="slice">slice</option><option value="can">can</option><option value="jar">jar</option><option value="bag">bag</option><option value="pinch">pinch</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1">
+            <label><span id="lib-new-size-label">Amount</span></label>
+            <input type="text" id="lib-new-packsize" placeholder="e.g. 500">
+          </div>
+          <div style="flex:1">
+            <label><span id="lib-new-price-label">Price ($)</span></label>
+            <div style="position:relative"><span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:14px">$</span><input type="number" id="lib-new-packprice" placeholder="0.00" min="0" step="0.01" style="padding-left:24px"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="addLibItemManual()">+ Add to Library</button>
+      </div>
     </div>
-    <div class="card" style="padding:0;overflow:hidden;margin-bottom:0;">
-      <div id="lib-list"></div>
-    </div>
+    <div id="lib-list"></div>
   </div>
 
   <div style="text-align:center;padding:20px 0;font-size:12px;color:var(--text-light);">
@@ -654,44 +685,6 @@
   </div>
 </div>
 
-<!-- Recipe Import Form Modal -->
-<div class="modal-overlay" id="modal-import">
-  <div class="modal">
-    <h3 class="modal-title">📋 Import Recipe</h3>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:14px;">Fill in the recipe details from your photo or screenshot. Tap ＋ Add Ingredient for each item.</p>
-
-    <div class="form-group">
-      <label>Meal Name *</label>
-      <input type="text" id="imp-name" placeholder="e.g. Butter Chicken">
-    </div>
-    <div class="row">
-      <div class="form-group">
-        <label>Category</label>
-        <select id="imp-cat">
-          <option>Dinner</option><option>Lunch</option><option>Breakfast</option><option>Snack</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Serves</label>
-        <input type="number" id="imp-serves" min="1" max="20" value="4">
-      </div>
-    </div>
-    <div class="form-group">
-      <label>Notes / Method (optional)</label>
-      <textarea id="imp-notes" placeholder="Any cooking notes or tips from the recipe…" style="min-height:70px;"></textarea>
-    </div>
-    <div class="form-group">
-      <label>Ingredients</label>
-      <div id="imp-ingredient-rows"></div>
-      <button class="btn btn-secondary btn-sm" style="margin-top:6px" onclick="addImportIngRow()">＋ Add Ingredient</button>
-    </div>
-
-    <div class="modal-actions">
-      <button class="btn btn-secondary" onclick="closeImportModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveImportedMeal()">✅ Add Meal</button>
-    </div>
-  </div>
-</div>
 
 <!-- Delete Confirmation Modal -->
 <div class="modal-overlay" id="modal-delete">
@@ -722,10 +715,89 @@
 
 <div id="toast"></div>
 
+<!-- Clear All Data Modal -->
+<div class="modal-overlay" id="modal-clear-all">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div style="font-size:38px;margin-bottom:10px">⚠️</div>
+    <h3 class="modal-title" style="text-align:center;color:#C0392B">Clear All Data?</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">This will permanently delete <strong style="color:var(--brown-dark)">all your meals, weekly plans, shopping lists and saved lists.</strong></p>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:14px">This <strong>cannot be undone</strong>. Export a backup first!</p>
+    <div style="background:#FDF0F0;border:1px solid #F5C6C6;border-radius:9px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#C0392B;font-weight:600">
+      Type <strong>DELETE</strong> below to confirm
+    </div>
+    <input type="text" id="clear-confirm-input" placeholder="Type DELETE to confirm" style="margin-bottom:14px;text-align:center;border-color:#F5C6C6;font-size:16px">
+    <div style="display:flex;gap:9px;justify-content:center">
+      <button class="btn btn-secondary" onclick="closeClearAllModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmClearAll()">Delete Everything</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import Data Confirm Modal -->
+<div class="modal-overlay" id="modal-import-confirm">
+  <div class="modal" style="max-width:360px;text-align:center">
+    <div style="font-size:34px;margin-bottom:10px">📥</div>
+    <h3 class="modal-title" style="text-align:center">Import Backup?</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">This will replace <strong>all your current data</strong> with the backup file. This cannot be undone — make sure you export a backup first if needed.</p>
+    <div style="display:flex;gap:9px;justify-content:center">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-import-confirm').classList.remove('open');pendingImportFile=null;">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmImportData()">Yes, Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import Error Message -->
+<div id="import-error-msg" style="display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#C0392B;color:#fff;padding:11px 22px;border-radius:30px;font-size:14px;font-weight:600;z-index:300;white-space:nowrap">
+  ❌ Invalid backup file
+</div>
+
+<!-- Clear Shopping List Modal -->
+<div class="modal-overlay" id="modal-clear-shop">
+  <div class="modal" style="max-width:340px;text-align:center">
+    <div style="font-size:34px;margin-bottom:10px">🛒</div>
+    <h3 class="modal-title" style="text-align:center">Clear Shopping List?</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">This will remove all items from your current shopping list. This cannot be undone.</p>
+    <div style="display:flex;gap:9px;justify-content:center">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-clear-shop').classList.remove('open')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmClearShop()">Yes, Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear Week Modal -->
+<div class="modal-overlay" id="modal-clear-week">
+  <div class="modal" style="max-width:340px;text-align:center">
+    <div style="font-size:34px;margin-bottom:10px">📅</div>
+    <h3 class="modal-title" style="text-align:center">Clear Week?</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">This will remove all meals from every day this week.</p>
+    <div style="display:flex;gap:9px;justify-content:center">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-clear-week').classList.remove('open')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmClearWeek()">Yes, Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Library Item Modal -->
+<div class="modal-overlay" id="modal-del-lib">
+  <div class="modal" style="max-width:380px">
+    <h3 class="modal-title">Remove Ingredient?</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:10px">Remove <strong id="del-lib-name" style="color:var(--brown-dark)"></strong> from your ingredient library?</p>
+    <div id="del-lib-warning" style="display:none;background:#FDF5EC;border:1px solid var(--border);border-radius:9px;padding:10px 13px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">
+      <strong>⚠️ Used in these meals:</strong>
+      <div id="del-lib-meals" style="margin-top:5px;color:var(--text-light)"></div>
+      <div style="margin-top:6px;font-size:11px">The ingredient will stay in those recipes but won't appear in autocomplete suggestions.</div>
+    </div>
+    <input type="hidden" id="del-lib-idx">
+    <div style="display:flex;gap:9px;justify-content:flex-end;margin-top:14px">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-del-lib').classList.remove('open')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDelLibItem()">Remove</button>
+    </div>
+  </div>
+</div>
+
 <!-- Delete Category Modal -->
 <div class="modal-overlay" id="modal-del-cat">
   <div class="modal" style="max-width:360px;text-align:center">
-    <div style="margin-bottom:10px;color:var(--taupe)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></div>
     <h3 class="modal-title" style="text-align:center">Delete Category?</h3>
     <p style="font-size:13px;color:var(--text-light);margin-bottom:6px">Delete <strong id="del-cat-name" style="color:var(--brown-dark)"></strong>?</p>
     <p style="font-size:13px;color:var(--text-light);margin-bottom:16px" id="del-cat-count"></p>
@@ -737,83 +809,6 @@
   </div>
 </div>
 
-<!-- Delete Library Item Modal -->
-<div class="modal-overlay" id="modal-del-lib">
-  <div class="modal" style="max-width:380px">
-    <div style="margin-bottom:10px;color:var(--taupe)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></div>
-    <h3 class="modal-title">Remove Ingredient?</h3>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:10px">Remove <strong id="del-lib-name" style="color:var(--brown-dark)"></strong> from your ingredient library?</p>
-    <div id="del-lib-warning" style="display:none;background:#FDF5EC;border:1px solid var(--border);border-radius:9px;padding:10px 13px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">
-      <strong>⚠️ Used in these meals:</strong>
-      <div id="del-lib-meals" style="margin-top:5px;color:var(--text-light)"></div>
-      <div style="margin-top:6px;font-size:11px">The ingredient will stay in those recipes but won't appear in autocomplete suggestions anymore.</div>
-    </div>
-    <input type="hidden" id="del-lib-idx">
-    <div style="display:flex;gap:9px;justify-content:flex-end;margin-top:4px">
-      <button class="btn btn-secondary" onclick="document.getElementById('modal-del-lib').classList.remove('open')">Cancel</button>
-      <button class="btn btn-danger" onclick="confirmDelLibItem()">Remove from Library</button>
-    </div>
-  </div>
-</div>
-
-<!-- Clear All Data Modal -->
-<div class="modal-overlay" id="modal-clear-all">
-  <div class="modal" style="max-width:360px;text-align:center">
-    <div style="margin-bottom:10px;color:#C0392B"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-    <h3 class="modal-title" style="text-align:center;color:#C0392B">Clear All Data?</h3>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:6px">This will permanently delete <strong style="color:var(--brown-dark)">all your meals, weekly plans, shopping lists and saved lists.</strong></p>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">This <strong>cannot be undone</strong>. Make sure you have exported a backup first!</p>
-    <div style="background:#FDF0F0;border:1px solid #F5C6C6;border-radius:9px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#C0392B;font-weight:600">
-      ⚠️ Type <strong>DELETE</strong> below to confirm
-    </div>
-    <input type="text" id="clear-confirm-input" placeholder="Type DELETE to confirm" style="margin-bottom:14px;text-align:center;border-color:#F5C6C6">
-    <div style="display:flex;gap:9px;justify-content:center">
-      <button class="btn btn-secondary" onclick="closeClearAllModal()">Cancel</button>
-      <button class="btn btn-danger" style="border:1px solid #d4b8b0" onclick="confirmClearAll()">Delete Everything</button>
-    </div>
-  </div>
-</div>
-
-<!-- Clear Shopping List Confirm Modal -->
-<div class="modal-overlay" id="modal-clear-shop">
-  <div class="modal" style="max-width:340px;text-align:center">
-    <div style="margin-bottom:10px;color:var(--taupe)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></div>
-    <h3 class="modal-title" style="text-align:center">Clear Shopping List?</h3>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">This will remove all items from your current shopping list. This cannot be undone.</p>
-    <div style="display:flex;gap:9px;justify-content:center">
-      <button class="btn btn-secondary" onclick="document.getElementById('modal-clear-shop').classList.remove('open')">Cancel</button>
-      <button class="btn btn-danger" onclick="confirmClearShop()">Yes, Clear</button>
-    </div>
-  </div>
-</div>
-
-<!-- Load Saved List Confirm Modal -->
-<div class="modal-overlay" id="modal-load-confirm">
-  <div class="modal" style="max-width:340px;text-align:center">
-    <h3 class="modal-title" style="text-align:center">Load this list?</h3>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">This will replace your current shopping list with <strong id="load-list-name" style="color:var(--brown-dark)"></strong>.</p>
-    <input type="hidden" id="load-list-id">
-    <div style="display:flex;gap:9px;justify-content:center">
-      <button class="btn btn-secondary" onclick="document.getElementById('modal-load-confirm').classList.remove('open')">Cancel</button>
-      <button class="btn btn-primary" onclick="confirmLoadList()">Yes, Load</button>
-    </div>
-  </div>
-</div>
-
-<!-- Delete Saved List Confirm Modal -->
-<div class="modal-overlay" id="modal-del-saved">
-  <div class="modal" style="max-width:340px;text-align:center">
-    <div style="margin-bottom:10px;color:var(--taupe)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></div>
-    <h3 class="modal-title" style="text-align:center">Delete Saved List?</h3>
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px">Delete <strong id="del-saved-name" style="color:var(--brown-dark)"></strong>? This cannot be undone.</p>
-    <input type="hidden" id="del-saved-id">
-    <div style="display:flex;gap:9px;justify-content:center">
-      <button class="btn btn-secondary" onclick="document.getElementById('modal-del-saved').classList.remove('open')">Cancel</button>
-      <button class="btn btn-danger" onclick="confirmDelSaved()">Yes, Delete</button>
-    </div>
-  </div>
-</div>
-
 <script>
 // ═══════════ STATE ═══════════
 let state = {
@@ -821,7 +816,7 @@ let state = {
   ingredientLibrary: [],
   customCats: [],
   deletedDefaultCats: [],
-  week: { Mon:null, Tue:null, Wed:null, Thu:null, Fri:null, Sat:null, Sun:null },
+  week: { Mon:[], Tue:[], Wed:[], Thu:[], Fri:[], Sat:[], Sun:[] },
   autoItems: [],
   manualItems: [],
   savedLists: [],
@@ -855,9 +850,20 @@ function showPage(p) {
   document.getElementById('nav-'+p).classList.add('active');
   if (p === 'meals') renderMeals();
   if (p === 'planner') renderPlanner();
-  if (p === 'shopping') renderShopping();
+  if (p === 'shopping') {
+    // Always recalculate from meal plan so quantities are fresh
+    if (state.week && DAYS.some(d => (Array.isArray(state.week[d]) ? state.week[d].length : state.week[d]))) {
+      state.autoItems = getAutoIngredients().map(i => {
+        // Preserve checked state from existing items
+        const existing = state.autoItems.find(a => a.name.toLowerCase() === i.name.toLowerCase());
+        return { ...i, checked: existing ? existing.checked : false };
+      });
+      save();
+    }
+    renderShopping();
+  }
   if (p === 'saved') renderSaved();
-  if (p === 'settings') { populateLibCatSelect(); renderLibrary(); renderCatList(); }
+  if (p === 'settings') { populateLibCatSelect(); renderLibrary(); renderCatList(); } // static page
   window.scrollTo(0,0);
 }
 
@@ -891,28 +897,18 @@ function closeMealModal() { document.getElementById('modal-meal').classList.remo
 
 function addIngredientRow(ing) {
   const id = state.ingredientRows++;
-  const units = ['whole','g','kg','ml','L','tsp','tbsp','cup','bunch','slice','can','jar','bag','pinch'];
-  const selUnit = ing ? (ing.unit || 'whole') : 'whole';
   const row = document.createElement('div');
   row.className = 'ingredient-row';
   row.id = 'ing-row-'+id;
+  const units = ['whole','g','kg','ml','L','tsp','tbsp','cup','bunch','slice','can','jar','bag','pinch'];
+  const selUnit = ing ? (ing.unit || 'whole') : 'whole';
   row.innerHTML = `
     <div class="ingredient-row-name">
-      <div class="ac-wrap">
-        <input type="text" class="ing-name" placeholder="Type ingredient name…" value="${ing ? ing.name : ''}" autocomplete="off"
-          oninput="showAC(this, 'ing-ac-${id}')"
-          onkeydown="acKeyNav(event, 'ing-ac-${id}')"
-          onblur="setTimeout(()=>hideAC('ing-ac-${id}'),150)">
-        <div class="ac-dropdown" id="ing-ac-${id}" style="display:none"></div>
-      </div>
+      <input type="text" class="ing-name" placeholder="Type ingredient…" value="${ing ? ing.name : ''}" style="width:100%">
     </div>
     <div class="ingredient-row-fields">
-      <input type="text" class="ing-amt" placeholder="e.g. 2, 1/2, 1 1/4" value="${ing && ing.amount ? ing.amount : ''}">
-      <select class="ing-unit">${units.map(u=>`<option value="${u}"${u===selUnit?' selected':''}>${u}</option>`).join('')}</select>
-      <div class="price-input-wrap" style="flex:1;min-width:70px">
-        <span>$</span>
-        <input type="number" class="ing-price price-inp" placeholder="0.00" min="0" step="0.01" value="${ing && ing.price ? ing.price : ''}">
-      </div>
+      <input type="text" class="ing-qty" placeholder="e.g. 2, 1/2" value="${ing ? (ing.amountStr || (ing.amount && ing.amount !== 0 ? ing.amount : '') || (ing.qty ? ing.qty.toString().replace(/[a-zA-Z]+/g,'').trim() : '')) : ''}" style="flex:1;min-width:0">
+      <select class="ing-unit" style="flex:1;min-width:0;padding:8px 4px;font-size:13px;border:1.5px solid var(--border);border-radius:9px;background:var(--warm-white);color:var(--text);font-family:'Nunito',sans-serif;outline:none">${units.map(u=>`<option value="${u}"${u===selUnit?' selected':''}>${u}</option>`).join('')}</select>
       <button class="btn-icon" onclick="this.closest('.ingredient-row').remove()" style="flex-shrink:0">✕</button>
     </div>
   `;
@@ -925,16 +921,17 @@ function saveMeal() {
   const ingredients = [];
   document.querySelectorAll('#ingredient-rows .ingredient-row').forEach(row => {
     const nameEl = row.querySelector('.ing-name');
-    const amtEl = row.querySelector('.ing-amt');
+    const qtyEl = row.querySelector('.ing-qty');
     const unitEl = row.querySelector('.ing-unit');
-    const priceEl = row.querySelector('.ing-price');
     if (!nameEl) return;
     const n = nameEl.value.trim();
-    const a = parseFraction(amtEl ? amtEl.value : '0');
+    const q = qtyEl ? qtyEl.value.trim() : '';
     const u = unitEl ? unitEl.value : 'whole';
-    const p = parseFloat(priceEl ? priceEl.value : 0) || 0;
-    const rawAmt = amtEl ? amtEl.value.trim() : '';
-    if (n) ingredients.push({ name: n, amount: a, amountStr: rawAmt, unit: u, qty: rawAmt ? rawAmt + ' ' + u : u, price: p });
+    const qty = q ? q + ' ' + u : u;
+    if (n) {
+      addToLibrary(n);
+      ingredients.push({ name: n, qty, amountStr: q, amount: parseFrac(q), unit: u, price: 0 });
+    }
   });
   if (state.editMealId) {
     const idx = state.meals.findIndex(m=>m.id===state.editMealId);
@@ -955,8 +952,6 @@ function saveMeal() {
     });
     toast('Meal added ✓');
   }
-  // Add new ingredients to library
-  ingredients.forEach(ing => addToLibrary(ing.name));
   save(); closeMealModal(); renderMeals();
 }
 
@@ -971,7 +966,7 @@ function deleteMeal(id) {
 function confirmDeleteMeal() {
   const id = document.getElementById('delete-meal-id').value;
   state.meals = state.meals.filter(m=>m.id!==id);
-  DAYS.forEach(d => { if (state.week[d] === id) state.week[d] = null; });
+  DAYS.forEach(d => { if (Array.isArray(state.week[d])) { state.week[d] = state.week[d].filter(mid => mid !== id); } else if (state.week[d] === id) { state.week[d] = []; } });
   save(); renderMeals();
   document.getElementById('modal-delete').classList.remove('open');
   toast('Meal deleted');
@@ -1027,52 +1022,94 @@ function renderMeals() {
 
 // ═══════════ PLANNER ═══════════
 function renderPlanner() {
+  // Migrate old single-id week to arrays
+  DAYS.forEach(d => {
+    if (!state.week[d]) state.week[d] = [];
+    else if (!Array.isArray(state.week[d])) {
+      state.week[d] = state.week[d] ? [state.week[d]] : [];
+    }
+  });
+
   const grid = document.getElementById('week-grid');
   grid.innerHTML = '';
   let mealCount = 0;
+
   DAYS.forEach(d => {
-    const mealId = state.week[d];
-    const meal = mealId ? state.meals.find(m=>m.id===mealId) : null;
-    mealCount += meal ? 1 : 0;
-    const row = document.createElement('div');
-    row.className = 'day-row';
-    row.innerHTML = `
-      <div class="day-label">${d}</div>
-      <div style="flex:1">
-        <div class="day-meal ${meal?'':'empty'}">${meal ? meal.name : 'No meal set'}</div>
-        ${meal ? `<div class="day-cats">${meal.ingredients.slice(0,2).map(i=>`<span class="tag" style="font-size:10px">${i.name}</span>`).join('')}${meal.ingredients.length>2?`<span class="tag" style="font-size:10px">+${meal.ingredients.length-2}</span>`:''}</div>` : ''}
-      </div>
-      <div class="day-actions">
-        ${meal ? `<button class="btn-icon" onclick="clearDay('${d}')">✕</button>` : ''}
-        <button class="btn-icon" onclick="openPickerModal('${d}')">${meal?'🔄':'＋'}</button>
-      </div>
-    `;
-    grid.appendChild(row);
+    const meals = (state.week[d] || []).map(id => state.meals.find(m => m.id === id)).filter(Boolean);
+    mealCount += meals.length;
+
+    const dayCard = document.createElement('div');
+    dayCard.style.cssText = 'background:var(--warm-white);border:1.5px solid var(--border-light);border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 5px var(--shadow)';
+
+    const header = document.createElement('div');
+    header.style.cssText = 'background:var(--linen);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-light)';
+    header.innerHTML = '<span style="font-size:14px;font-weight:600;color:var(--brown-dark);font-family:serif">' + DAY_FULL[d] + '</span><button class="btn btn-primary btn-sm" style="font-size:11px;padding:5px 12px" onclick="openPickerModal(&quot;' + d + '&quot;)">+ Add Meal</button>';
+    dayCard.appendChild(header);
+
+    if (!meals.length) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding:11px 14px;font-size:13px;color:var(--text-light);font-style:italic';
+      empty.textContent = 'No meals planned — tap + Add Meal';
+      dayCard.appendChild(empty);
+    } else {
+      meals.forEach((meal, mi) => {
+        const slot = document.createElement('div');
+        slot.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 14px;' + (mi < meals.length - 1 ? 'border-bottom:1px solid var(--border-light)' : '');
+
+        const nameEl = document.createElement('div');
+        nameEl.style.cssText = 'flex:1;font-size:13px;font-weight:500;color:var(--text)';
+        nameEl.textContent = meal.name;
+
+        const metaEl = document.createElement('div');
+        metaEl.style.cssText = 'font-size:11px;color:var(--text-light)';
+        metaEl.textContent = meal.cat + ' · Serves ' + meal.serves;
+
+        const infoEl = document.createElement('div');
+        infoEl.style.cssText = 'flex:1';
+        infoEl.appendChild(nameEl);
+        infoEl.appendChild(metaEl);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'btn-icon';
+        removeBtn.title = 'Remove';
+        removeBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        removeBtn.onclick = () => { state.week[d].splice(mi, 1); save(); renderPlanner(); };
+
+        slot.appendChild(infoEl);
+        slot.appendChild(removeBtn);
+        dayCard.appendChild(slot);
+      });
+    }
+
+    grid.appendChild(dayCard);
   });
 
-  // Summary
   const sum = document.getElementById('week-summary');
   if (mealCount > 0) {
     const allIngs = getAutoIngredients();
-    const est = allIngs.reduce((s,i)=>s+i.price,0);
+    const est = allIngs.reduce((s,i) => s + (i.price||0), 0);
     sum.style.display = 'flex';
-    sum.innerHTML = `<span>📅 ${mealCount} meal${mealCount!==1?'s':''} planned</span><span>🥕 ${allIngs.length} ingredient${allIngs.length!==1?'s':''}</span>${est>0?`<span>💰 Est. $${est.toFixed(2)}</span>`:''}`;
+    sum.innerHTML = '<span>📅 ' + mealCount + ' meal' + (mealCount!==1?'s':'') + ' planned</span><span>🥕 ' + allIngs.length + ' ingredient' + (allIngs.length!==1?'s':'') + '</span>' + (est>0?'<span>💰 Est. $'+est.toFixed(2)+'</span>':'');
   } else {
     sum.style.display = 'none';
   }
 }
 
-function clearDay(d) { state.week[d] = null; save(); renderPlanner(); }
+function clearDay(d) { state.week[d] = []; save(); renderPlanner(); }
 function clearWeek() {
-  if (!confirm('Clear all meals from this week?')) return;
-  DAYS.forEach(d => state.week[d] = null);
-  save(); renderPlanner(); toast('Week cleared');
+  document.getElementById('modal-clear-week').classList.add('open');
+}
+function confirmClearWeek() {
+  DAYS.forEach(d => state.week[d] = []);
+  save(); renderPlanner();
+  document.getElementById('modal-clear-week').classList.remove('open');
+  toast('Week cleared');
 }
 
 // ═══════════ MEAL PICKER ═══════════
 function openPickerModal(day) {
   state.pickerDay = day;
-  document.getElementById('picker-title').textContent = `Meal for ${DAY_FULL[day]}`;
+  document.getElementById('picker-title').textContent = 'Add meal to ' + DAY_FULL[day];
   document.getElementById('picker-search').value = '';
   renderPicker();
   document.getElementById('modal-picker').classList.add('open');
@@ -1087,112 +1124,145 @@ function renderPicker() {
     return;
   }
   list.innerHTML = '';
+  const currentIds = Array.isArray(state.week[state.pickerDay]) ? state.week[state.pickerDay] : [];
   filtered.forEach(m => {
+    const alreadyAdded = currentIds.includes(m.id);
     const el = document.createElement('div');
-    el.className = 'meal-pick-item' + (state.week[state.pickerDay]===m.id?' selected':'');
-    el.innerHTML = `<h4>${m.name}</h4><p>${m.cat} · Serves ${m.serves} · ${m.ingredients.length} ingredients</p>`;
-    el.onclick = () => { state.week[state.pickerDay] = m.id; save(); closePickerModal(); renderPlanner(); toast(`${m.name} added to ${state.pickerDay} ✓`); };
+    el.className = 'meal-pick-item' + (alreadyAdded ? ' selected' : '');
+    el.innerHTML = '<h4>' + m.name + '</h4><p>' + m.cat + ' · Serves ' + m.serves + ' · ' + m.ingredients.length + ' ingredients' + (alreadyAdded ? ' · <strong style="color:var(--sage)">✓ Added</strong>' : '') + '</p>';
+    el.onclick = () => {
+      if (!Array.isArray(state.week[state.pickerDay])) state.week[state.pickerDay] = [];
+      if (!state.week[state.pickerDay].includes(m.id)) {
+        state.week[state.pickerDay].push(m.id);
+        save(); renderPlanner();
+        toast(m.name + ' added ✓');
+      } else {
+        toast('Already on ' + DAY_FULL[state.pickerDay]);
+      }
+      closePickerModal();
+    };
     list.appendChild(el);
   });
 }
 
 // ═══════════ SHOPPING ═══════════
-// Unit conversion to a base unit for merging
-function toBase(amount, unit) {
-  const conversions = {
-    'tsp': 1, 'tbsp': 3, 'cup': 48,          // volume in tsp
-    'ml': 1, 'L': 1000,                        // liquid ml
-    'g': 1, 'kg': 1000,                        // weight g
-    'whole': 1, 'bunch': 1, 'slice': 1,        // count
-    'can': 1, 'jar': 1, 'bag': 1, 'pinch': 0.5
-  };
-  return (amount || 0) * (conversions[unit] || 1);
+// ── Fraction helpers ──
+function parseFrac(str) {
+  if (!str && str !== 0) return 0;
+  if (typeof str === 'number') return str;
+  const s = str.toString().trim();
+  if (!s) return 0;
+  // Pure number
+  if (!isNaN(s)) return parseFloat(s);
+  // Simple fraction e.g. 1/2
+  if (/^\d+\/\d+$/.test(s)) { const [n,d] = s.split('/'); return parseInt(n)/parseInt(d); }
+  // Mixed number e.g. 2 1/2
+  if (/^\d+\s+\d+\/\d+$/.test(s)) { const p = s.split(/\s+/); const [n,d] = p[1].split('/'); return parseInt(p[0]) + parseInt(n)/parseInt(d); }
+  // Fraction prefix e.g. "1/2 cup" or "1/2 g"
+  const fracPrefix = s.match(/^(\d+\/\d+)\s*/);
+  if (fracPrefix) { const [n,d] = fracPrefix[1].split('/'); return parseInt(n)/parseInt(d); }
+  // Mixed number prefix e.g. "1 1/2 cups"
+  const mixedPrefix = s.match(/^(\d+)\s+(\d+\/\d+)\s*/);
+  if (mixedPrefix) { const [n,d] = mixedPrefix[2].split('/'); return parseInt(mixedPrefix[1]) + parseInt(n)/parseInt(d); }
+  // Leading number e.g. "500g", "500 g", "2 cups"
+  const m = s.match(/^([\d.]+)\s*(.*)/);
+  return m ? parseFloat(m[1]) : 0;
 }
 
-function fromBase(base, unit) {
-  // Smart display: convert back to most readable unit
-  const volUnits = ['tsp','tbsp','cup'];
-  const weightUnits = ['g','kg'];
-  const liquidUnits = ['ml','L'];
-  if (volUnits.includes(unit)) {
-    if (base >= 48) return { amount: +(base/48).toFixed(2), unit: 'cup' };
-    if (base >= 3) return { amount: +(base/3).toFixed(2), unit: 'tbsp' };
-    return { amount: +base.toFixed(2), unit: 'tsp' };
+function extractUnit(str) {
+  if (!str) return 'whole';
+  const s = str.toString().trim();
+  // Match number(s) then unit e.g. "500g"->"g", "1/2 cup"->"cup", "1 1/2 cups"->"cups"
+  const m = s.match(/^[\d\s\/\.]+\s*([a-zA-Z]+)\s*$/);
+  if (m) {
+    const u = m[1].trim().toLowerCase();
+    // Normalise plurals
+    const norm = {'grams':'g','kilograms':'kg','liters':'L','litres':'L','milliliters':'ml','millilitres':'ml',
+      'teaspoons':'tsp','tablespoons':'tbsp','cups':'cup','bunches':'bunch','slices':'slice',
+      'cans':'can','jars':'jar','bags':'bag','pinches':'pinch','cloves':'whole','pieces':'whole','each':'whole'};
+    return norm[u] || u;
   }
-  if (weightUnits.includes(unit)) {
-    if (base >= 1000) return { amount: +(base/1000).toFixed(2), unit: 'kg' };
-    return { amount: +base.toFixed(2), unit: 'g' };
-  }
-  if (liquidUnits.includes(unit)) {
-    if (base >= 1000) return { amount: +(base/1000).toFixed(2), unit: 'L' };
-    return { amount: +base.toFixed(2), unit: 'ml' };
-  }
-  return { amount: +base.toFixed(2), unit };
+  return 'whole';
 }
 
-function formatQty(amount, unit) {
-  if (!amount) return unit !== 'whole' ? unit : '';
-  // Handle mixed numbers e.g. 2.5 → 2½
-  const whole = Math.floor(amount);
-  const remainder = amount - whole;
+function smartConvert(num, unit) {
+  // Auto-upgrade to better unit when sensible
+  if (unit === 'g' && num >= 1000) return { num: parseFloat((num/1000).toFixed(3)).toString().replace(/\.?0+$/, ''), unit: 'kg' };
+  if (unit === 'kg' && num < 1) return { num: parseFloat((num*1000).toFixed(1)).toString().replace(/\.?0+$/, ''), unit: 'g' };
+  if (unit === 'ml' && num >= 1000) return { num: parseFloat((num/1000).toFixed(3)).toString().replace(/\.?0+$/, ''), unit: 'L' };
+  if (unit === 'L' && num < 1) return { num: parseFloat((num*1000).toFixed(1)).toString().replace(/\.?0+$/, ''), unit: 'ml' };
+  if (unit === 'tsp' && num >= 3) return { num: parseFloat((num/3).toFixed(2)).toString().replace(/\.?0+$/, ''), unit: 'tbsp' };
+  if (unit === 'tbsp' && num >= 16) return { num: parseFloat((num/16).toFixed(2)).toString().replace(/\.?0+$/, ''), unit: 'cup' };
+  return null;
+}
+
+function formatAmount(num, unit) {
+  if (!num && num !== 0) return unit && unit !== 'whole' ? unit : '';
+
+  // Try smart unit conversion
+  const converted = smartConvert(num, unit);
+  if (converted) return formatAmount(parseFloat(converted.num), converted.unit);
+
+  const whole = Math.floor(num);
+  const rem = num - whole;
   const fracs = [[0.125,'⅛'],[0.25,'¼'],[0.33,'⅓'],[0.5,'½'],[0.67,'⅔'],[0.75,'¾']];
-  const frac = fracs.find(f => Math.abs(remainder - f[0]) < 0.02);
-  let dispAmt;
-  if (frac) {
-    dispAmt = whole > 0 ? whole + frac[1] : frac[1];
-  } else {
-    dispAmt = amount % 1 === 0 ? amount : parseFloat(amount.toFixed(2));
-  }
-  return unit === 'whole' ? String(dispAmt) : `${dispAmt} ${unit}`;
+  const frac = fracs.find(f => Math.abs(rem - f[0]) < 0.02);
+  let display;
+  if (frac) display = whole > 0 ? whole + frac[1] : frac[1];
+  else display = num % 1 === 0 ? num : parseFloat(num.toFixed(2));
+  if (!unit || unit === 'whole') return String(display);
+  return display + ' ' + unit;
 }
 
 function getAutoIngredients() {
   const map = {};
   DAYS.forEach(d => {
-    const mealId = state.week[d];
-    const meal = mealId ? state.meals.find(m=>m.id===mealId) : null;
-    if (!meal) return;
-    meal.ingredients.forEach(ing => {
-      const key = ing.name.toLowerCase().trim();
-      const unit = ing.unit || 'whole';
-      const amount = parseFraction(ing.amountStr || ing.amount || 0);
-      if (map[key]) {
-        // Same unit family — add up
-        if (map[key].unit === unit || isSameFamily(map[key].unit, unit)) {
-          const baseTotal = toBase(map[key].baseAmount, map[key].unit) + toBase(amount, unit);
-          const converted = fromBase(baseTotal, map[key].unit);
-          map[key].baseAmount = converted.amount;
-          map[key].unit = converted.unit;
-          map[key].qty = formatQty(converted.amount, converted.unit);
+    const mealIds = Array.isArray(state.week[d]) ? state.week[d] : (state.week[d] ? [state.week[d]] : []);
+    mealIds.forEach(mealId => {
+      const meal = state.meals.find(m=>m.id===mealId);
+      if (!meal) return;
+      meal.ingredients.forEach(ing => {
+        const key = ing.name.toLowerCase().trim();
+        // Parse amount and unit
+        const unit = ing.unit || extractUnit(ing.qty) || 'whole';
+        // Use stored amountStr (raw fraction like "1/2") first, then fall back to qty parsing
+        const rawAmt = ing.amountStr || (ing.qty ? ing.qty.toString().replace(unit,'').trim() : '0');
+        const amount = parseFrac(rawAmt) || parseFrac(ing.amount) || 0;
+
+        // Look up price from library
+        const libEntry = (state.ingredientLibrary||[]).find(e => getLibName(e).toLowerCase() === key);
+        const libPrice = libEntry && libEntry.packPrice ? libEntry.packPrice : (ing.price||0);
+
+        if (map[key]) {
+          if (map[key].unit === unit) {
+            map[key].totalAmount += amount;
+            map[key].qty = formatAmount(map[key].totalAmount, unit);
+          } else {
+            map[key].qty = map[key].qty + ' + ' + formatAmount(amount, unit);
+          }
+          map[key].days.push(d);
+          // Use library price if available
+          if (libPrice) map[key].price = libPrice;
         } else {
-          // Different units — just append
-          map[key].qty = map[key].qty + ' + ' + formatQty(amount, unit);
+          const qty = formatAmount(amount, unit);
+          map[key] = { id: uid(), name: ing.name, qty: qty || ing.qty || '', unit, totalAmount: amount, price: libPrice, days: [d], checked: false };
         }
-        // Keep unit price as the ingredient's per-unit price (don't add up)
-        if (!map[key].unitPrice && ing.price) map[key].unitPrice = ing.price;
-        map[key].days.push(d);
-      } else {
-        const qty = formatQty(amount, unit);
-        map[key] = { id: uid(), name: ing.name, amount, unit, baseAmount: amount, qty, unitPrice: ing.price, price: ing.price, days: [d], checked: false };
-      }
+      });
     });
   });
   return Object.values(map);
 }
 
-function isSameFamily(u1, u2) {
-  const vol = ['tsp','tbsp','cup'];
-  const weight = ['g','kg'];
-  const liquid = ['ml','L'];
-  const count = ['whole','bunch','slice','can','jar','bag','pinch'];
-  const families = [vol, weight, liquid, count];
-  return families.some(f => f.includes(u1) && f.includes(u2));
-}
-
 function generateShoppingList() {
   state.autoItems = getAutoIngredients().map(i => ({...i, checked: false}));
   save();
-  showPage('shopping');
+  // Navigate directly without triggering the showPage recalculate
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-shopping').classList.add('active');
+  document.getElementById('nav-shopping').classList.add('active');
+  renderShopping();
+  window.scrollTo(0,0);
   toast('Shopping list created! 🛒');
 }
 
@@ -1219,22 +1289,21 @@ function renderAutoItems() {
     const el = document.createElement('div');
     el.className = 'shop-item' + (item.checked?' checked':'');
     el.innerHTML = `
-      <input type="checkbox" ${item.checked?'checked':''} onchange="toggleAutoItem(${idx})" style="flex-shrink:0">
-      <div style="flex:1;min-width:0">
+      <input type="checkbox" ${item.checked?'checked':''} onchange="toggleAutoItem(${idx})">
+      <div style="flex:1">
         <div class="item-name">${item.name}</div>
         <div class="item-source">From: ${item.days.join(', ')}</div>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
-        <div style="font-size:9px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.5px;text-align:center">Qty</div>
-        <div class="item-qty">${item.qty || '—'}</div>
-        <div style="font-size:9px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.5px;text-align:center;margin-top:2px">Unit Price</div>
-        <div class="price-input-wrap" style="width:78px">
-          <span>$</span>
-          <input type="number" value="${item.unitPrice||item.price||''}" placeholder="0.00" min="0" step="0.01"
-            style="padding:4px 4px 4px 16px;font-size:12px;width:78px;transition:border-color .2s"
-            onchange="updateAutoPrice(${idx},this.value);this.style.borderColor='var(--sage)';setTimeout(()=>this.style.borderColor='',2000)">
-        </div>
-        ${(item.baseAmount && item.baseAmount > 1 && (item.unitPrice||item.price)) ? `<div style="font-size:10px;color:var(--brown-mid);font-weight:700;text-align:center;margin-top:2px">= $${((item.unitPrice||item.price||0)*(item.baseAmount||1)).toFixed(2)}</div>` : ''}
+      <div class="item-qty">${item.qty}</div>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+        <span style="font-size:13px;color:var(--text-light);font-weight:600">$</span>
+        <input type="number" id="price-inp-${idx}" value="${item.price||''}" placeholder="0.00" min="0" step="0.01"
+          style="width:70px;padding:6px 8px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:var(--warm-white);color:var(--text);font-family:'Nunito',sans-serif;outline:none"
+          onkeydown="if(event.key==='Enter'){saveAutoPrice(${idx});this.blur();}">
+        <button onclick="saveAutoPrice(${idx})"
+          style="padding:6px 10px;border-radius:8px;border:none;background:var(--sage);color:#fff;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap">
+          Save
+        </button>
       </div>
     `;
     cont.appendChild(el);
@@ -1246,29 +1315,35 @@ function toggleAutoItem(idx) {
   save(); renderAutoItems(); updateShopTotal(); updateBadge();
 }
 function updateAutoPrice(idx, val) {
-  const newUnitPrice = parseFloat(val) || 0;
-  const item = state.autoItems[idx];
-  const oldUnitPrice = item.unitPrice || item.price || 0;
-  item.unitPrice = newUnitPrice;
-  item.price = newUnitPrice; // keep in sync
+  state.autoItems[idx].price = parseFloat(val)||0;
+  save(); updateShopTotal();
+}
 
-  // Sync unit price across all meals that use this ingredient
-  if (newUnitPrice !== oldUnitPrice && item.name) {
-    const ingNameLower = item.name.toLowerCase().trim();
-    let updatedMeals = [];
-    state.meals.forEach(meal => {
-      meal.ingredients.forEach(ing => {
-        if (ing.name.toLowerCase().trim() === ingNameLower) {
-          ing.price = newUnitPrice;
-          if (!updatedMeals.includes(meal.name)) updatedMeals.push(meal.name);
-        }
-      });
-    });
-    if (updatedMeals.length) {
-      toast(`Unit price updated across ${updatedMeals.length} meal${updatedMeals.length!==1?'s':''} ✓`);
+function saveAutoPrice(idx) {
+  const inp = document.getElementById('price-inp-'+idx);
+  if (!inp) return;
+  const val = parseFloat(inp.value) || 0;
+  const item = state.autoItems[idx];
+  item.price = val;
+
+  // Sync to ingredient library
+  if (item.name && state.ingredientLibrary) {
+    const libEntry = state.ingredientLibrary.find(e => getLibName(e).toLowerCase() === item.name.toLowerCase());
+    if (libEntry) {
+      libEntry.packPrice = val;
     }
   }
+
   save(); updateShopTotal();
+
+  // Visual feedback
+  const btn = inp.nextElementSibling;
+  if (btn) {
+    btn.textContent = '✓';
+    btn.style.background = 'var(--brown-mid)';
+    setTimeout(() => { btn.textContent = 'Save'; btn.style.background = 'var(--sage)'; }, 1500);
+  }
+  toast('Price saved & library updated ✓');
 }
 
 function renderManualItems() {
@@ -1303,14 +1378,8 @@ function deleteManualItem(idx) {
   save(); renderManualItems(); updateShopTotal(); updateBadge();
 }
 
-function calcAutoItemTotal(item) {
-  const unitPrice = item.unitPrice || item.price || 0;
-  const amount = item.baseAmount || item.amount || 1;
-  return unitPrice * amount;
-}
-
 function updateShopTotal() {
-  const autoTotal = state.autoItems.reduce((s,i)=>s+calcAutoItemTotal(i),0);
+  const autoTotal = state.autoItems.reduce((s,i)=>s+(i.price||0),0);
   const manTotal = state.manualItems.reduce((s,i)=>s+(parseFloat(i.price)||0),0);
   document.getElementById('shop-total').textContent = '$'+(autoTotal+manTotal).toFixed(2);
   const checked = [...state.autoItems,...state.manualItems].filter(i=>i.checked).length;
@@ -1429,35 +1498,16 @@ function viewSavedList(id) {
 function closeViewSavedModal() { document.getElementById('modal-view-saved').classList.remove('open'); }
 function loadSavedList() { loadSavedListById(state.viewSavedId); closeViewSavedModal(); }
 function loadSavedListById(id) {
-  const l = state.savedLists.find(s=>s.id===id);
-  if (!l) return;
-  document.getElementById('load-list-name').textContent = l.name;
-  document.getElementById('load-list-id').value = id;
-  document.getElementById('modal-load-confirm').classList.add('open');
-}
-function confirmLoadList() {
-  const id = document.getElementById('load-list-id').value;
+  if (!confirm('This will replace your current shopping list. Continue?')) return;
   const l = state.savedLists.find(s=>s.id===id);
   state.autoItems = JSON.parse(JSON.stringify(l.autoItems));
   state.manualItems = JSON.parse(JSON.stringify(l.manualItems));
-  save();
-  document.getElementById('modal-load-confirm').classList.remove('open');
-  document.getElementById('modal-view-saved').classList.remove('open');
-  showPage('shopping'); toast('List loaded ✓');
+  save(); showPage('shopping'); toast('List loaded ✓');
 }
 function deleteSavedList(id) {
-  const l = state.savedLists.find(s=>s.id===id);
-  if (!l) return;
-  document.getElementById('del-saved-name').textContent = l.name;
-  document.getElementById('del-saved-id').value = id;
-  document.getElementById('modal-del-saved').classList.add('open');
-}
-function confirmDelSaved() {
-  const id = document.getElementById('del-saved-id').value;
+  if (!confirm('Delete this saved list?')) return;
   state.savedLists = state.savedLists.filter(s=>s.id!==id);
-  save(); renderSaved();
-  document.getElementById('modal-del-saved').classList.remove('open');
-  toast('List deleted');
+  save(); renderSaved(); toast('List deleted');
 }
 
 // ═══════════ RECIPE IMPORT FORM ═══════════
@@ -1498,17 +1548,10 @@ function saveImportedMeal() {
   if (!name) { alert('Please enter a meal name.'); return; }
   const ingredients = [];
   document.querySelectorAll('#imp-ingredient-rows .ingredient-row').forEach(row => {
-    const nameEl = row.querySelector('.imp-ing-name');
-    const amtEl = row.querySelector('.imp-ing-amt');
-    const unitEl = row.querySelector('.imp-ing-unit');
-    const priceEl = row.querySelector('.imp-ing-price');
-    if (!nameEl) return;
-    const n = nameEl.value.trim();
-    const a = parseFraction(amtEl ? amtEl.value : '0');
-    const u = unitEl ? unitEl.value : 'whole';
-    const p = parseFloat(priceEl ? priceEl.value : 0) || 0;
-    const rawAmt = amtEl ? amtEl.value.trim() : '';
-    if (n) ingredients.push({ name: n, amount: a, amountStr: rawAmt, unit: u, qty: rawAmt ? rawAmt + ' ' + u : u, price: p });
+    const n = row.querySelector('.imp-ing-name').value.trim();
+    const q = row.querySelector('.imp-ing-qty').value.trim();
+    const p = parseFloat(row.querySelector('.imp-ing-price').value) || 0;
+    if (n) ingredients.push({ name: n, qty: q, price: p });
   });
   state.meals.push({
     id: uid(), name,
@@ -1517,7 +1560,6 @@ function saveImportedMeal() {
     notes: document.getElementById('imp-notes').value.trim(),
     ingredients
   });
-  ingredients.forEach(ing => addToLibrary(ing.name));
   save();
   closeImportModal();
   renderMeals();
@@ -1570,30 +1612,333 @@ function importData(event) {
 }
 
 function clearAllData() {
-  document.getElementById('clear-confirm-input').value = '';
-  document.getElementById('clear-confirm-input').style.borderColor = '';
-  document.getElementById('clear-confirm-input').placeholder = 'Type DELETE to confirm';
+  const inp = document.getElementById('clear-confirm-input');
+  inp.value = '';
+  inp.style.borderColor = '';
+  inp.placeholder = 'Type DELETE to confirm';
   document.getElementById('modal-clear-all').classList.add('open');
 }
+
 function closeClearAllModal() {
   document.getElementById('modal-clear-all').classList.remove('open');
 }
+
 function confirmClearAll() {
   const val = document.getElementById('clear-confirm-input').value.trim().toUpperCase();
   if (val !== 'DELETE') {
-    document.getElementById('clear-confirm-input').style.borderColor = '#C0392B';
-    document.getElementById('clear-confirm-input').placeholder = 'You must type DELETE';
+    const inp = document.getElementById('clear-confirm-input');
+    inp.style.borderColor = '#C0392B';
+    inp.placeholder = 'You must type DELETE';
+    inp.value = '';
     return;
   }
   state = {
-    meals: [], week: { Mon:null, Tue:null, Wed:null, Thu:null, Fri:null, Sat:null, Sun:null },
+    meals: [], week: { Mon:[], Tue:[], Wed:[], Thu:[], Fri:[], Sat:[], Sun:[] },
     autoItems: [], manualItems: [], savedLists: [],
+    ingredientLibrary: [], customCats: [], deletedDefaultCats: [],
     editMealId: null, editItemId: null, pickerDay: null, viewSavedId: null,
     filterCat: 'All', ingredientRows: 0
   };
-  save(); renderMeals(); renderPlanner(); renderShopping(); renderSaved();
+  save();
+  renderMeals(); renderPlanner(); renderShopping(); renderSaved();
+  if (typeof renderLibrary === 'function') renderLibrary();
   closeClearAllModal();
   toast('All data cleared');
+}
+
+
+// ═══════════ INGREDIENT LIBRARY ═══════════
+const DEFAULT_CATS = ['Meat & Seafood','Fruit','Vegetables','Dairy & Eggs','Bakery','Pantry & Dry Goods','Condiments & Sauces','Frozen','Drinks','Snacks','Household'];
+
+function getING_CATS() {
+  const custom = state.customCats || [];
+  const deleted = state.deletedDefaultCats || [];
+  const activeDefs = DEFAULT_CATS.filter(c => !deleted.includes(c));
+  const all = [...new Set([...activeDefs, ...custom])].sort();
+  return ['Uncategorised', ...all];
+}
+
+function addToLibrary(name, cat) {
+  if (!name || !name.trim()) return;
+  const n = name.trim();
+  if (!state.ingredientLibrary) state.ingredientLibrary = [];
+  const exists = state.ingredientLibrary.some(i => getLibName(i).toLowerCase() === n.toLowerCase());
+  if (!exists) {
+    state.ingredientLibrary.push({ name: n, cat: cat || 'Uncategorised', unit: 'whole', packSize: 1, packPrice: 0 });
+    state.ingredientLibrary.sort((a,b) => getLibName(a).localeCompare(getLibName(b)));
+  }
+}
+
+function getLibName(e) { return typeof e === 'string' ? e : (e.name || ''); }
+function getLibCat(e) { return typeof e === 'object' && e.cat ? e.cat : 'Uncategorised'; }
+
+function syncLibraryFromMeals() {
+  if (!state.ingredientLibrary) state.ingredientLibrary = [];
+  if (!state.customCats) state.customCats = [];
+  if (!state.deletedDefaultCats) state.deletedDefaultCats = [];
+  // Migrate old string entries to objects
+  state.ingredientLibrary = state.ingredientLibrary.map(i =>
+    typeof i === 'string' ? { name: i, cat: 'Uncategorised', unit: 'whole', packSize: 1, packPrice: 0 } : i
+  );
+  // Add all meal ingredients to library
+  state.meals.forEach(meal => {
+    meal.ingredients.forEach(ing => {
+      if (!ing.name || !ing.name.trim()) return;
+      const n = ing.name.trim();
+      const exists = state.ingredientLibrary.some(e => (typeof e === 'string' ? e : e.name).toLowerCase() === n.toLowerCase());
+      if (!exists) {
+        state.ingredientLibrary.push({
+          name: n,
+          cat: 'Uncategorised',
+          unit: ing.unit || 'whole',
+          packSize: 1,
+          packPrice: 0
+        });
+      }
+    });
+  });
+  state.ingredientLibrary.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+}
+
+function populateLibCatSelect() {
+  const sel = document.getElementById('lib-new-cat');
+  if (sel) { sel.innerHTML = ''; getING_CATS().forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); }); }
+  // Add onchange to unit select in add form
+  const unitSel = document.getElementById('lib-new-unit');
+  if (unitSel && !unitSel.onchange) unitSel.onchange = updateNewLibLabel;
+}
+
+function renderLibrary() {
+  const cont = document.getElementById('lib-list');
+  if (!cont) return;
+  if (!state.ingredientLibrary || !state.ingredientLibrary.length) {
+    cont.innerHTML = '<p style="font-size:12px;color:var(--text-light);padding:12px;font-style:italic">No ingredients yet. They appear here as you add meals.</p>';
+    return;
+  }
+  const groups = {};
+  state.ingredientLibrary.forEach((entry, idx) => {
+    const cat = getLibCat(entry);
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push({ entry, idx });
+  });
+  const sortedCats = Object.keys(groups).sort((a,b) => a === 'Uncategorised' ? 1 : b === 'Uncategorised' ? -1 : a.localeCompare(b));
+  cont.innerHTML = '';
+  sortedCats.forEach(cat => {
+    const items = groups[cat];
+    const catId = 'libcat' + cat.replace(/[^a-z0-9]/gi,'');
+    const isOpen = !localStorage.getItem('libcol-'+catId);
+
+    const section = document.createElement('div');
+    section.className = 'lib-section';
+
+    // Category header
+    const hdr = document.createElement('div');
+    hdr.className = 'lib-cat-header';
+    hdr.onclick = () => toggleLibCat(catId);
+    hdr.innerHTML = '<svg id="'+catId+'-chev" style="transition:transform .2s;transform:'+(isOpen?'rotate(0)':'rotate(-90deg)')+';flex-shrink:0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span class="lib-cat-name">'+cat+'</span><span class="lib-cat-count">'+items.length+' item'+(items.length!==1?'s':'')+'</span>';
+    section.appendChild(hdr);
+
+    // Items container
+    const itemsCont = document.createElement('div');
+    itemsCont.id = catId;
+    itemsCont.style.display = isOpen ? 'block' : 'none';
+
+    items.forEach(function(o) {
+      const e = o.entry;
+      const i = o.idx;
+      const row = document.createElement('div');
+      row.className = 'lib-item';
+      row.id = 'lib-item-'+i;
+
+      // Info
+      const info = document.createElement('div');
+      info.id = 'lib-name-'+i;
+      info.className = 'lib-item-info';
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'lib-item-name';
+      nameDiv.textContent = getLibName(e);
+      info.appendChild(nameDiv);
+      if (e.packSize || e.unit) {
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'lib-item-meta';
+        metaDiv.textContent = (e.packSize||1) + ' ' + (e.unit||'');
+        info.appendChild(metaDiv);
+      }
+
+      // Price badge
+      const priceBadge = document.createElement('div');
+      if (e.packPrice) {
+        priceBadge.className = 'lib-price-badge';
+        priceBadge.textContent = '$' + parseFloat(e.packPrice).toFixed(2);
+      } else {
+        priceBadge.className = 'lib-no-price';
+        priceBadge.textContent = 'No price';
+      }
+
+      // Actions
+      const actions = document.createElement('div');
+      actions.className = 'lib-item-actions';
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'lib-btn';
+      editBtn.title = 'Edit';
+      editBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+      editBtn.onclick = () => editLibItem(i);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'lib-btn del';
+      delBtn.title = 'Delete';
+      delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+      delBtn.onclick = () => deleteLibItem(i);
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      row.appendChild(info);
+      row.appendChild(priceBadge);
+      row.appendChild(actions);
+      itemsCont.appendChild(row);
+    });
+
+    section.appendChild(itemsCont);
+    cont.appendChild(section);
+  });
+}
+
+function toggleLibCat(catId) {
+  const el = document.getElementById(catId);
+  const chev = document.getElementById(catId+'-chev');
+  if (!el) return;
+  const isOpen = el.style.display !== 'none';
+  el.style.display = isOpen ? 'none' : 'block';
+  if (chev) chev.style.transform = isOpen ? 'rotate(-90deg)' : 'rotate(0)';
+  if (isOpen) localStorage.setItem('libcol-'+catId,'1'); else localStorage.removeItem('libcol-'+catId);
+}
+
+function editLibItem(idx) {
+  const entry = state.ingredientLibrary[idx];
+  const name = getLibName(entry);
+  const cat = getLibCat(entry);
+  const unit = entry.unit || 'whole';
+  const packSize = entry.packSize || '';
+  const packPrice = entry.packPrice || '';
+  const cats = getING_CATS().map(c => '<option value="'+c+'"'+(c===cat?' selected':'')+'>'+c+'</option>').join('');
+  const units = ['whole','g','kg','ml','L','tsp','tbsp','cup','bunch','slice','can','jar','bag','pinch'];
+  const unitOpts = units.map(u => '<option value="'+u+'"'+(u===unit?' selected':'')+'>'+u+'</option>').join('');
+
+  const row = document.getElementById('lib-item-'+idx);
+  if (!row) return;
+
+  // Replace entire row content
+  row.innerHTML = '';
+  row.style.flexWrap = 'wrap';
+  row.style.gap = '8px';
+
+  // Edit form
+  const form = document.createElement('div');
+  form.style.cssText = 'flex:1;min-width:0;display:flex;flex-direction:column;gap:6px';
+  form.innerHTML = '<input class="lib-edit-input" value="'+name+'" id="lib-edit-name-'+idx+'" placeholder="Name">'
+    + '<div style="display:flex;gap:6px">'
+    + '<select id="lib-edit-cat-'+idx+'" style="flex:1;padding:7px 6px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:Nunito,sans-serif;background:#fff;color:var(--text);outline:none">'+cats+'</select>'
+    + '<select id="lib-edit-unit-'+idx+'" onchange="updateLibPriceLabel('+idx+')" style="flex:1;padding:7px 6px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:Nunito,sans-serif;background:#fff;color:var(--text);outline:none">'+unitOpts+'</select>'
+    + '</div>'
+    + '<div style="display:flex;gap:6px;align-items:center">'
+    + '<span style="font-size:12px;color:var(--text-light);white-space:nowrap" id="lib-size-label-'+idx+'">Amount ('+unit+'):</span>'
+    + '<input type="text" class="lib-edit-input" value="'+packSize+'" id="lib-edit-packsize-'+idx+'" placeholder="e.g. 1" style="flex:1">'
+    + '<span style="font-size:12px;color:var(--text-light);white-space:nowrap" id="lib-price-label-'+idx+'">$ per '+unit+'</span>'
+    + '<input type="number" class="lib-edit-input" value="'+packPrice+'" id="lib-edit-packprice-'+idx+'" placeholder="0.00" min="0" step="0.01" style="flex:1">'
+    + '</div>';
+
+  // Save & Cancel buttons
+  const btns = document.createElement('div');
+  btns.style.cssText = 'display:flex;flex-direction:column;gap:6px;flex-shrink:0';
+
+  const saveBtn = document.createElement('button');
+  saveBtn.className = 'btn btn-primary btn-sm';
+  saveBtn.textContent = 'Save';
+  saveBtn.onclick = () => saveLibItem(idx);
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'btn btn-secondary btn-sm';
+  cancelBtn.textContent = 'Cancel';
+  cancelBtn.onclick = () => renderLibrary();
+
+  btns.appendChild(saveBtn);
+  btns.appendChild(cancelBtn);
+  row.appendChild(form);
+  row.appendChild(btns);
+}
+
+function saveLibItem(idx) {
+  const nameInput = document.getElementById('lib-edit-name-'+idx);
+  const catInput = document.getElementById('lib-edit-cat-'+idx);
+  const unitInput = document.getElementById('lib-edit-unit-'+idx);
+  const packSizeInput = document.getElementById('lib-edit-packsize-'+idx);
+  const packPriceInput = document.getElementById('lib-edit-packprice-'+idx);
+  if (!nameInput) return;
+  const newName = nameInput.value.trim();
+  if (!newName) return;
+  const entry = state.ingredientLibrary[idx];
+  state.ingredientLibrary[idx] = { ...entry, name: newName, cat: catInput ? catInput.value : 'Uncategorised', unit: unitInput ? unitInput.value : 'whole', packSize: parseFloat(packSizeInput ? packSizeInput.value : 1) || 1, packPrice: parseFloat(packPriceInput ? packPriceInput.value : 0) || 0 };
+  state.ingredientLibrary.sort((a,b) => getLibName(a).localeCompare(getLibName(b)));
+  save(); renderLibrary(); toast('Ingredient updated ✓');
+}
+
+function deleteLibItem(idx) {
+  const entry = state.ingredientLibrary[idx];
+  const name = getLibName(entry);
+  const usedIn = state.meals.filter(m => m.ingredients.some(i => i.name.toLowerCase().trim() === name.toLowerCase().trim())).map(m => m.name);
+  document.getElementById('del-lib-name').textContent = name;
+  document.getElementById('del-lib-idx').value = idx;
+  const warning = document.getElementById('del-lib-warning');
+  if (usedIn.length) { warning.style.display = 'block'; document.getElementById('del-lib-meals').innerHTML = usedIn.map(m => '• '+m).join('<br>'); }
+  else warning.style.display = 'none';
+  document.getElementById('modal-del-lib').classList.add('open');
+}
+
+function confirmDelLibItem() {
+  const idx = parseInt(document.getElementById('del-lib-idx').value);
+  state.ingredientLibrary.splice(idx, 1);
+  save(); renderLibrary();
+  document.getElementById('modal-del-lib').classList.remove('open');
+  toast('Ingredient removed');
+}
+
+function addLibItemManual() {
+  const input = document.getElementById('lib-new-input');
+  const catSel = document.getElementById('lib-new-cat');
+  const unitSel = document.getElementById('lib-new-unit');
+  const packSizeEl = document.getElementById('lib-new-packsize');
+  const packPriceEl = document.getElementById('lib-new-packprice');
+  const name = input.value.trim();
+  if (!name) { toast('Please enter a name'); return; }
+  if (!state.ingredientLibrary) state.ingredientLibrary = [];
+  const existing = state.ingredientLibrary.find(i => getLibName(i).toLowerCase() === name.toLowerCase());
+  if (existing) { toast('Already in library!'); return; }
+  state.ingredientLibrary.push({ name, cat: catSel ? catSel.value : 'Uncategorised', unit: unitSel ? unitSel.value : 'whole', packSize: parseFloat(packSizeEl ? packSizeEl.value : 1) || 1, packPrice: parseFloat(packPriceEl ? packPriceEl.value : 0) || 0 });
+  state.ingredientLibrary.sort((a,b) => getLibName(a).localeCompare(getLibName(b)));
+  save(); renderLibrary();
+  input.value = ''; if (packSizeEl) packSizeEl.value = ''; if (packPriceEl) packPriceEl.value = '';
+  toast('Ingredient added ✓');
+}
+
+function updateLibPriceLabel(idx) {
+  const unitSel = document.getElementById('lib-edit-unit-'+idx);
+  const sizeLabel = document.getElementById('lib-size-label-'+idx);
+  const priceLabel = document.getElementById('lib-price-label-'+idx);
+  if (!unitSel) return;
+  const u = unitSel.value;
+  if (sizeLabel) sizeLabel.textContent = 'Amount ('+u+'):';
+  if (priceLabel) priceLabel.textContent = '$ per '+u;
+}
+
+function updateNewLibLabel() {
+  const unitSel = document.getElementById('lib-new-unit');
+  const priceLabel = document.getElementById('lib-new-price-label');
+  const sizeLabel = document.getElementById('lib-new-size-label');
+  if (!unitSel) return;
+  const u = unitSel.value;
+  if (priceLabel) priceLabel.textContent = 'Price per '+u+' ($)';
+  if (sizeLabel) sizeLabel.textContent = 'Amount ('+u+'):';
 }
 
 // ═══════════ CATEGORY MANAGER ═══════════
@@ -1609,24 +1954,29 @@ function toggleCatManager() {
 function renderCatList() {
   const cont = document.getElementById('cat-list');
   if (!cont) return;
-  // All cats = defaults + custom, merged and sorted, no locking
   const allCats = getING_CATS().filter(c => c !== 'Uncategorised');
-  if (!allCats.length) {
-    cont.innerHTML = '<p style="font-size:12px;color:var(--text-light);padding:10px;font-style:italic">No categories yet.</p>';
-    return;
-  }
   cont.innerHTML = '';
   allCats.forEach((cat, idx) => {
-    const count = state.ingredientLibrary.filter(i => getLibCat(i) === cat).length;
+    const count = (state.ingredientLibrary||[]).filter(i => getLibCat(i) === cat).length;
     const el = document.createElement('div');
     el.className = 'lib-item';
     el.id = 'cat-item-'+idx;
-    el.innerHTML = `
-      <span id="cat-name-${idx}" style="flex:1;font-size:13px;color:var(--text)">${cat}</span>
-      <span style="font-size:11px;color:var(--text-light);margin-right:8px">${count} item${count!==1?'s':''}</span>
-      <button class="btn bs bsm" onclick="editCat('${cat}',${idx})">Edit</button>
-      <button class="btn bd bsm" onclick="deleteCat('${cat}')">Delete</button>
-    `;
+    const nameSpan = document.createElement('span');
+    nameSpan.id = 'cat-name-'+idx;
+    nameSpan.style.cssText = 'flex:1;font-size:13px;color:var(--text)';
+    nameSpan.textContent = cat;
+    const countSpan = document.createElement('span');
+    countSpan.style.cssText = 'font-size:11px;color:var(--text-light);margin-right:8px';
+    countSpan.textContent = count + ' item' + (count!==1?'s':'');
+    const editBtn = document.createElement('button');
+    editBtn.className = 'btn btn-secondary btn-sm';
+    editBtn.textContent = 'Edit';
+    editBtn.onclick = () => editCat(cat, idx);
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn btn-danger btn-sm';
+    delBtn.textContent = 'Delete';
+    delBtn.onclick = () => deleteCat(cat);
+    el.appendChild(nameSpan); el.appendChild(countSpan); el.appendChild(editBtn); el.appendChild(delBtn);
     cont.appendChild(el);
   });
 }
@@ -1635,21 +1985,18 @@ function addCategory() {
   const input = document.getElementById('cat-new-input');
   const name = input.value.trim();
   if (!name) return;
-  if (getING_CATS().some(c => c.toLowerCase() === name.toLowerCase())) { toast('Category already exists!'); return; }
+  if (getING_CATS().some(c => c.toLowerCase() === name.toLowerCase())) { toast('Already exists!'); return; }
   if (!state.customCats) state.customCats = [];
-  state.customCats.push(name);
-  state.customCats.sort();
-  save(); renderCatList(); populateLibCatSelect();
-  input.value = '';
-  toast('Category added ✓');
+  state.customCats.push(name); state.customCats.sort();
+  save(); renderCatList(); populateLibCatSelect(); input.value = ''; toast('Category added ✓');
 }
 
 function editCat(oldName, idx) {
   const nameEl = document.getElementById('cat-name-'+idx);
-  nameEl.innerHTML = `<input class="lib-edit-input" value="${oldName}" id="cat-edit-${idx}" style="flex:1">`;
+  nameEl.innerHTML = '<input class="lib-edit-input" value="'+oldName+'" id="cat-edit-'+idx+'" style="flex:1">';
   const row = document.getElementById('cat-item-'+idx);
-  const editBtn = row.querySelector('.btn.bs');
-  if (editBtn) editBtn.outerHTML = `<button class="btn bp bsm" onclick="saveCat('${oldName}',${idx})">Save</button>`;
+  const editBtn = row.querySelector('.btn.btn-secondary');
+  if (editBtn) { const saveBtn = document.createElement('button'); saveBtn.className = 'btn btn-primary btn-sm'; saveBtn.textContent = 'Save'; saveBtn.onclick = () => saveCat(oldName, idx); editBtn.replaceWith(saveBtn); }
 }
 
 function saveCat(oldName, idx) {
@@ -1657,302 +2004,32 @@ function saveCat(oldName, idx) {
   if (!input) return;
   const newName = input.value.trim();
   if (!newName || newName === oldName) { renderCatList(); return; }
-  if (getING_CATS().some(c => c.toLowerCase() === newName.toLowerCase() && c !== oldName)) { toast('Name already exists!'); return; }
   if (!state.customCats) state.customCats = [];
-  // Remove old name from customCats if present, add new name
   state.customCats = state.customCats.filter(c => c !== oldName);
-  // If it was a default cat being renamed, we store the new name as custom
-  state.customCats.push(newName);
-  state.customCats.sort();
-  // Update all ingredients using this category
-  state.ingredientLibrary = state.ingredientLibrary.map(i => getLibCat(i) === oldName ? {...i, cat: newName} : i);
-  save(); renderCatList(); renderLibrary(); populateLibCatSelect();
-  toast('Category renamed ✓');
+  state.customCats.push(newName); state.customCats.sort();
+  state.ingredientLibrary = (state.ingredientLibrary||[]).map(i => getLibCat(i) === oldName ? {...i, cat: newName} : i);
+  save(); renderCatList(); renderLibrary(); populateLibCatSelect(); toast('Category renamed ✓');
 }
 
 function deleteCat(name) {
-  const count = state.ingredientLibrary.filter(i => getLibCat(i) === name).length;
+  const count = (state.ingredientLibrary||[]).filter(i => getLibCat(i) === name).length;
   document.getElementById('del-cat-name').textContent = name;
-  document.getElementById('del-cat-count').textContent = count > 0
-    ? count + ' ingredient' + (count!==1?'s are':' is') + ' in this category and will move to Uncategorised.'
-    : 'No ingredients are using this category.';
+  document.getElementById('del-cat-count').textContent = count > 0 ? count + ' ingredient'+(count!==1?'s are':' is')+' in this category and will move to Uncategorised.' : 'No ingredients are using this category.';
   document.getElementById('del-cat-val').value = name;
   document.getElementById('modal-del-cat').classList.add('open');
 }
 
 function confirmDelCat() {
   const name = document.getElementById('del-cat-val').value;
-  state.ingredientLibrary = state.ingredientLibrary.map(i => getLibCat(i) === name ? {...i, cat: 'Uncategorised'} : i);
+  state.ingredientLibrary = (state.ingredientLibrary||[]).map(i => getLibCat(i) === name ? {...i, cat: 'Uncategorised'} : i);
   state.customCats = (state.customCats||[]).filter(c => c !== name);
-  // Track deleted default cats so they don't reappear
-  if (DEFAULT_CATS.includes(name)) {
-    if (!state.deletedDefaultCats) state.deletedDefaultCats = [];
-    if (!state.deletedDefaultCats.includes(name)) state.deletedDefaultCats.push(name);
-  }
+  if (DEFAULT_CATS.includes(name)) { if (!state.deletedDefaultCats) state.deletedDefaultCats = []; if (!state.deletedDefaultCats.includes(name)) state.deletedDefaultCats.push(name); }
   save(); renderCatList(); renderLibrary(); populateLibCatSelect();
-  document.getElementById('modal-del-cat').classList.remove('open');
-  toast('Category deleted');
-}
-
-// ═══════════ FRACTION PARSER ═══════════
-function parseFraction(str) {
-  if (str === null || str === undefined || str === '') return 0;
-  if (typeof str === 'number') return str;
-  const s = str.toString().trim();
-  if (s === '') return 0;
-  // Pure decimal e.g. 1.5
-  if (!isNaN(s) && s !== '') return parseFloat(s);
-  // Simple fraction e.g. 1/2
-  if (/^\d+\/\d+$/.test(s)) {
-    const [n, d] = s.split('/');
-    return parseInt(n) / parseInt(d);
-  }
-  // Mixed number e.g. 2 1/2 or 1 3/4
-  if (/^\d+\s+\d+\/\d+$/.test(s)) {
-    const parts = s.split(/\s+/);
-    const whole = parseInt(parts[0]);
-    const [n, d] = parts[1].split('/');
-    return whole + parseInt(n) / parseInt(d);
-  }
-  // Try parseFloat as fallback
-  return parseFloat(s) || 0;
-}
-
-// ═══════════ INGREDIENT LIBRARY & AUTOCOMPLETE ═══════════
-const DEFAULT_CATS = ['Meat & Seafood','Fruit','Vegetables','Dairy & Eggs','Bakery','Pantry & Dry Goods','Condiments & Sauces','Frozen','Drinks','Snacks','Household'];
-function getING_CATS() {
-  const custom = state.customCats || [];
-  const deleted = state.deletedDefaultCats || [];
-  const activeDefs = DEFAULT_CATS.filter(c => !deleted.includes(c));
-  const all = [...new Set([...activeDefs, ...custom])].sort();
-  return ['Uncategorised', ...all];
-}
-
-function addToLibrary(name, cat) {
-  if (!name || !name.trim()) return;
-  const n = name.trim();
-  const exists = state.ingredientLibrary.some(i => i.name.toLowerCase() === n.toLowerCase());
-  if (!exists) {
-    state.ingredientLibrary.push({ name: n, cat: cat || 'Uncategorised' });
-    state.ingredientLibrary.sort((a,b) => a.name.localeCompare(b.name));
-  }
-}
-
-function getLibName(nameOrObj) {
-  return typeof nameOrObj === 'string' ? nameOrObj : nameOrObj.name;
-}
-function getLibCat(nameOrObj) {
-  return typeof nameOrObj === 'object' && nameOrObj.cat ? nameOrObj.cat : 'Uncategorised';
-}
-
-function showAC(input, dropId) {
-  const q = input.value.trim().toLowerCase();
-  const drop = document.getElementById(dropId);
-  if (!drop) return;
-  if (!q) { drop.style.display = 'none'; return; }
-  const matches = state.ingredientLibrary.filter(i => getLibName(i).toLowerCase().includes(q));
-  const exactMatch = state.ingredientLibrary.some(i => getLibName(i).toLowerCase() === q);
-  if (!matches.length && exactMatch) { drop.style.display = 'none'; return; }
-  let html = matches.map((m,i) => {
-    const n = getLibName(m); const c = getLibCat(m);
-    return `<div class="ac-item" data-val="${n}" onmousedown="selectAC(event, '${dropId}')"><span>${n}</span><span style="font-size:10px;color:var(--text-light);margin-left:6px">${c !== 'Uncategorised' ? c : ''}</span></div>`;
-  }).join('');
-  if (!exactMatch && q) {
-    html += `<div class="ac-item new-item" data-val="${input.value.trim()}" onmousedown="selectAC(event, '${dropId}')">+ Add "${input.value.trim()}"</div>`;
-  }
-  if (!html) { drop.style.display = 'none'; return; }
-  drop.innerHTML = html;
-  drop.style.display = 'block';
-}
-
-function selectAC(event, dropId) {
-  event.preventDefault();
-  const drop = document.getElementById(dropId);
-  const val = event.currentTarget.dataset.val;
-  const input = drop.previousElementSibling;
-  input.value = val;
-  addToLibrary(val);
-  drop.style.display = 'none';
-}
-
-function hideAC(dropId) {
-  const drop = document.getElementById(dropId);
-  if (drop) drop.style.display = 'none';
-}
-
-function acKeyNav(event, dropId) {
-  const drop = document.getElementById(dropId);
-  if (!drop || drop.style.display === 'none') return;
-  const items = drop.querySelectorAll('.ac-item');
-  const focused = drop.querySelector('.ac-item.focused');
-  let idx = Array.from(items).indexOf(focused);
-  if (event.key === 'ArrowDown') {
-    event.preventDefault();
-    if (focused) focused.classList.remove('focused');
-    idx = (idx + 1) % items.length;
-    items[idx].classList.add('focused');
-  } else if (event.key === 'ArrowUp') {
-    event.preventDefault();
-    if (focused) focused.classList.remove('focused');
-    idx = (idx - 1 + items.length) % items.length;
-    items[idx].classList.add('focused');
-  } else if (event.key === 'Enter' && focused) {
-    event.preventDefault();
-    const input = drop.previousElementSibling;
-    input.value = focused.dataset.val;
-    addToLibrary(focused.dataset.val);
-    drop.style.display = 'none';
-  } else if (event.key === 'Escape') {
-    drop.style.display = 'none';
-  }
-}
-
-function renderLibrary() {
-  const cont = document.getElementById('lib-list');
-  if (!cont) return;
-  cont.innerHTML = '';
-  if (!state.ingredientLibrary.length) {
-    cont.innerHTML = '<p style="font-size:12px;color:var(--text-light);padding:12px;font-style:italic">No ingredients yet. They will appear here as you add meals.</p>';
-    return;
-  }
-
-  // Group by category
-  const groups = {};
-  state.ingredientLibrary.forEach((entry, idx) => {
-    const cat = getLibCat(entry);
-    if (!groups[cat]) groups[cat] = [];
-    groups[cat].push({ entry, idx });
-  });
-
-  // Sort categories — Uncategorised last
-  const sortedCats = Object.keys(groups).sort((a,b) => {
-    if (a === 'Uncategorised') return 1;
-    if (b === 'Uncategorised') return -1;
-    return a.localeCompare(b);
-  });
-
-  sortedCats.forEach(cat => {
-    const items = groups[cat];
-    const catId = 'lib-cat-' + cat.replace(/[^a-z]/gi,'');
-    const isOpen = !localStorage.getItem('lib-collapsed-'+catId);
-
-    const section = document.createElement('div');
-    section.style.cssText = 'border-bottom:1px solid var(--border-light)';
-    section.innerHTML = `
-      <div onclick="toggleLibCat('${catId}')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px;cursor:pointer;background:var(--linen);user-select:none">
-        <span style="font-weight:700;font-size:12px;color:var(--brown-mid)">${cat} <span style="font-weight:400;color:var(--text-light)">(${items.length})</span></span>
-        <svg id="${catId}-chevron" style="transition:transform .2s;transform:${isOpen?'rotate(0)':'rotate(-90deg)'}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-      <div id="${catId}" style="display:${isOpen?'block':'none'}">
-        ${items.map(({entry, idx}) => `
-          <div class="lib-item" id="lib-item-${idx}">
-            <span id="lib-name-${idx}" style="flex:1;font-size:13px;color:var(--text)">${getLibName(entry)}</span>
-            <button class="btn bs bsm" onclick="editLibItem(${idx})">Edit</button>
-            <button class="btn bd bsm" onclick="deleteLibItem(${idx})">Delete</button>
-          </div>`).join('')}
-      </div>
-    `;
-    cont.appendChild(section);
-  });
-}
-
-function toggleLibCat(catId) {
-  const el = document.getElementById(catId);
-  const chevron = document.getElementById(catId+'-chevron');
-  if (!el) return;
-  const isOpen = el.style.display !== 'none';
-  el.style.display = isOpen ? 'none' : 'block';
-  if (chevron) chevron.style.transform = isOpen ? 'rotate(-90deg)' : 'rotate(0)';
-  if (isOpen) localStorage.setItem('lib-collapsed-'+catId, '1');
-  else localStorage.removeItem('lib-collapsed-'+catId);
-}
-
-function editLibItem(idx) {
-  const entry = state.ingredientLibrary[idx];
-  const name = getLibName(entry);
-  const cat = getLibCat(entry);
-  const nameEl = document.getElementById('lib-name-'+idx);
-  nameEl.innerHTML = `<input class="lib-edit-input" value="${name}" id="lib-edit-name-${idx}" style="flex:1;margin-right:4px"><select id="lib-edit-cat-${idx}" style="padding:4px 6px;border:1.5px solid var(--border);border-radius:7px;font-size:11px;font-family:'Nunito',sans-serif;background:#fff;color:var(--text)">${getING_CATS().map(c=>`<option value="${c}"${c===cat?' selected':''}>${c}</option>`).join('')}</select>`;
-  const row = document.getElementById('lib-item-'+idx);
-  row.querySelector('.btn.bs').outerHTML = `<button class="btn bp bsm" onclick="saveLibItem(${idx})">Save</button>`;
-}
-
-function saveLibItem(idx) {
-  const nameInput = document.getElementById('lib-edit-name-'+idx);
-  const catInput = document.getElementById('lib-edit-cat-'+idx);
-  if (!nameInput) return;
-  const newName = nameInput.value.trim();
-  if (!newName) return;
-  state.ingredientLibrary[idx] = { name: newName, cat: catInput ? catInput.value : 'Uncategorised' };
-  state.ingredientLibrary.sort((a,b) => a.name.localeCompare(b.name));
-  save(); renderLibrary();
-  toast('Ingredient updated ✓');
-}
-
-function deleteLibItem(idx) {
-  const entry = state.ingredientLibrary[idx];
-  const name = getLibName(entry);
-  // Find which meals use this ingredient
-  const usedIn = state.meals.filter(m =>
-    m.ingredients.some(i => i.name.toLowerCase().trim() === name.toLowerCase().trim())
-  ).map(m => m.name);
-
-  document.getElementById('del-lib-name').textContent = name;
-  document.getElementById('del-lib-idx').value = idx;
-
-  const warning = document.getElementById('del-lib-warning');
-  if (usedIn.length) {
-    warning.style.display = 'block';
-    document.getElementById('del-lib-meals').innerHTML = usedIn.map(m => `• ${m}`).join('<br>');
-  } else {
-    warning.style.display = 'none';
-  }
-  document.getElementById('modal-del-lib').classList.add('open');
-}
-
-function confirmDelLibItem() {
-  const idx = parseInt(document.getElementById('del-lib-idx').value);
-  state.ingredientLibrary.splice(idx, 1);
-  save(); renderLibrary();
-  document.getElementById('modal-del-lib').classList.remove('open');
-  toast('Ingredient removed from library');
-}
-
-function addLibItemManual() {
-  const input = document.getElementById('lib-new-input');
-  const catSel = document.getElementById('lib-new-cat');
-  const name = input.value.trim();
-  if (!name) return;
-  addToLibrary(name, catSel ? catSel.value : 'Uncategorised');
-  save(); renderLibrary();
-  input.value = '';
-  toast('Ingredient added ✓');
-}
-
-function populateLibCatSelect() {
-  const sel = document.getElementById('lib-new-cat');
-  if (!sel) return;
-  sel.innerHTML = '';
-  getING_CATS().forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
+  document.getElementById('modal-del-cat').classList.remove('open'); toast('Category deleted');
 }
 
 // ═══════════ INIT ═══════════
 load();
-
-// Populate ingredient library from existing meals
-function syncLibraryFromMeals() {
-  if (!state.customCats) state.customCats = [];
-  // Migrate old string entries to objects
-  state.ingredientLibrary = state.ingredientLibrary.map(i =>
-    typeof i === 'string' ? { name: i, cat: 'Uncategorised' } : i
-  );
-  state.meals.forEach(meal => {
-    meal.ingredients.forEach(ing => {
-      if (ing.name && ing.name.trim()) addToLibrary(ing.name.trim());
-    });
-  });
-}
-syncLibraryFromMeals();
 
 // Seed example meals if empty
 if (!state.meals.length) {
@@ -1977,9 +2054,20 @@ if (!state.meals.length) {
   save();
 }
 
+// Sync ingredient library from all meals (must run after seed meals)
+syncLibraryFromMeals();
+save();
+
+syncLibraryFromMeals();
+save();
+
+syncLibraryFromMeals();
+save();
+
 renderMeals();
 renderPlanner();
 updateBadge();
+setTimeout(() => { populateLibCatSelect(); }, 0);
 </script>
 </body>
 </html>
